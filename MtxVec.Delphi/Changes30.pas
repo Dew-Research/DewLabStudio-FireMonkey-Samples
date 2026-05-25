@@ -33,6 +33,18 @@ begin
 
   With RichEdit1.Lines, RichEdit1 do
   begin
+    Add('   List of new features in v6.4 (May 2026):');
+    Add('');
+    Add('   Math387.pas:');
+    Add('   *   Math387 scalar math upgraded to use SSE42/AVX2 assembler. 74 functions rewriten, 72.000 lines of new assembler.');
+    Add('   *   Matches and exceeds the speed of Intel ICX C/C++ math library.');
+    Add('   *   Sub-1 ULP accuracy across the full input range for every function, every variant. Bit-exact identical results across Intel and AMD.');
+    Add('   *   Added single-precision variants to all functions that also run up to 2x faster than their double precision counterparts.');
+    Add('   *   Automatic AVX2+FMA fast path on modern CPUs, SSE4.2 baseline everywhere else. XE6 required for SSE4.2, Rad Studio 11.0+ for AVX2.');
+    Add('   *   Roughly 7x faster on Win32 and 6x on Win64 in average across all 74 functions.');
+    Add('   *   Payne Hanek large argument reduction for all trigonometric functions allows accurate result also for huge arguments.');
+    Add('');
+
     Add('   List of new features in v6.3.8 (September 2025):');
     Add('');
     Add('   Core product:');
@@ -54,7 +66,8 @@ begin
     Add('   List of new features in v6.3.7 (August 2025):');
     Add('');
     Add('   Core product:');
-    Add('   *   Separated threading library (MtxForLoop.pas) from dependancy upon MtxVec. Moved MtxVec dependant functions to MtxVec unit. This allows the use of the threading library also in units which do not depend upon MtxVec (MtxVec Core, Lapack, Blas, etc...).');
+    Add('   *   Separated threading library (MtxForLoop.pas) from dependancy upon MtxVec. ' +
+        'Moved MtxVec dependant functions to MtxVec unit. This allows the use of the threading library also in units which do not depend upon MtxVec (MtxVec Core, Lapack, Blas, etc...).');
     Add('');
     Add('   Debugger visualizer:');
     Add('   *   Debugger Tooltip visualizer launch button sometimes caused a lock-up, because it triggered multiple button press events.');
@@ -134,7 +147,9 @@ begin
     Add('   *   New set of "compound" expression functions added to TVec/TMtx/Vector/Matrix to speed up computation of basic +/-* math. A total of 162 new overloads have been added to Vector and the same amount to the Matrix type.');
     Add('   *   Added extended CPU info (thread, core and instruction support) used by MtxVec.Controller that works across Intel and AMD CPUs. Check the Intro page of this demo for an example how to access and display this information.');
     Add('   *   Fixed MtxVec.Controller.CPUCores to work correctly also for AMD CPUs.');
-    Add('   *   Added a dedicated set of performance DLLs targeting AMD Zen architecture for AVX2 and AVX512 instruction set. Although not comprehensive they do improve some algorithms considerably and are a first step towards more comprehensive support also for AMD. These libraries are a separate download for registered customers.');
+    Add('   *   Added a dedicated set of performance DLLs targeting AMD Zen architecture for AVX2 and AVX512 instruction set. ' +
+        'Although not comprehensive they do improve some algorithms considerably and are a first step towards more comprehensive support also for AMD. ' +
+        'These libraries are a separate download for registered customers.');
     Add('');
     Add('   Sparse matrices:');
     Add('   *   Added TSparseMtx.SvdSymLargest, find user specified number of largest SVD values of sparse symmetric matrices.');
@@ -147,7 +162,9 @@ begin
     Add('   List of new features in v6.3.0 (December 2024):');
     Add('');
     Add('   Core product:');
-    Add('   *   Updated for Intel OneAPI v2025.0. Since the end of 2023 only the 64bit libraries continue receiving updates from Intel. New version of libiomp5md.dll is required. There will be an error about missing procedure entry point __kmpc_masked, if not provided. Make sure that the new version DLL overwrites the old one.');
+    Add('   *   Updated for Intel OneAPI v2025.0. Since the end of 2023 only the 64bit libraries continue receiving updates from Intel. ' +
+        'New version of libiomp5md.dll is required. There will be an error about missing procedure entry point __kmpc_masked, if not provided. ' +
+        'Make sure that the new version DLL overwrites the old one.');
     Add('   *   Added SqrAbs combined function to Math387 for complex number TCplx and TSCplx types.');
     Add('   *   Added Exp2Int to Math387 for integer based exponentials (up to 32bit range).');
     Add('   *   Added Exp2Int64 to Math387 for integer based exponentials (up to 64bit range).');
@@ -184,7 +201,9 @@ begin
     Add('   *   Bug fix for TVec.ValuesToStrings, which had a bug for its sub-vector indexed overload.');
     Add('   *   Bug fix for assigning TStringList objects within script.');
     Add('   *   Bug fix for debugger visualizer, which had its command line print output disabled (due to performance issues).');
-    Add('   *   Important: When passing TStrings descendants to MtxVec routines like ValuesToStrings or to the Optimization routines accepting "Verbose" parameter, it should be avoided to pass TRichEdit.Lines or TMemo.Lines directly. Use an intermediate object like TStringList instead. There is a substantial performance penalty otherwise.');
+    Add('   *   Important: When passing TStrings descendants to MtxVec routines like ValuesToStrings or to the Optimization routines accepting "Verbose" parameter, ' +
+        'it should be avoided to pass TRichEdit.Lines or TMemo.Lines directly. ' +
+        'Use an intermediate object like TStringList instead. There is a substantial performance penalty otherwise.');
     Add('');
 
     Add('   Changes for MtxVec v6.2.4 (July 2024):');
@@ -286,7 +305,11 @@ begin
     Add('   *   Android 11 tagged pointer support.');
     Add('   *   Updated Intel MKL and Intel IPP to OneAPI v2022.2.');
     Add('   *   Updated for Embarcadero Alexandria 11.1 release (C++).');
-    Add('   *   Brute-force exact K-NN algorithm on CPU with Euclidean norm distance. Faster than KD-Tree, because it scales linearly with core count. Leads GPUs in price/performance by 4x especially in double precision. Can use AI accelerators used for NNs. Due to its performance a possible alternative to deep NNs. Located in MtxForLoop.ClusteredKNN. Up to 2000x faster than naive implementations for large problems.');
+    Add('   *   Brute-force exact K-NN algorithm on CPU with Euclidean norm distance. ' +
+        'Faster than KD-Tree, because it scales linearly with core count. ' +
+        'Leads GPUs in price/performance by 4x especially in double precision. ' +
+        'Can use AI accelerators used for NNs. Due to its performance a possible alternative to deep NNs. ' +
+        'Located in MtxForLoop.ClusteredKNN. Up to 2000x faster than naive implementations for large problems.');
     Add('   *   Fixed bug. When setting TMtxForLoop.ThreadCount, an Access Violation could be raised (thread race condition).');
     Add('   *   Fixed bug. When launching TMtxForLoop thread execution, the call could deadlock (thread race condition).');
     Add('   *   The memory cache of TVecInt and TMtxInt was not active and this caused performance degradation in the case of threading.');

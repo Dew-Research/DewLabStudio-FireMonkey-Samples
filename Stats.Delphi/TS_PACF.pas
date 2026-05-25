@@ -277,8 +277,8 @@ begin
         lb := Axes.Left.CalcYPosValue(-NormalCDF(0.95,0,1.0));
       end else { PACF }
       begin
-        ub := Axes.Left.CalcYPosValue(2/Sqrt(myData.Length));
-        lb := Axes.Left.CalcYPosValue(-2/Sqrt(myData.Length));
+        ub := Axes.Left.CalcYPosValue(2/Math387.Sqrt(myData.Length));
+        lb := Axes.Left.CalcYPosValue(-2/Math387.Sqrt(myData.Length));
       end;
       ClipRectangle(ChartRect);
       Pen.Color := TAlphaColors.Blue;
