@@ -1,5 +1,11 @@
 inherited DownS_Windows: TDownS_Windows
   DesignerMasterStyle = 0
+  inherited Panel1: TPanel
+    inherited RichEdit1: TMemo
+      Viewport.Width = 759.000000000000000000
+      Viewport.Height = 100.000000000000000000
+    end
+  end
   inherited Panel2: TPanel
     Position.Y = 480.000000000000000000
     Size.Height = 87.000000000000000000
@@ -32,13 +38,15 @@ inherited DownS_Windows: TDownS_Windows
   inherited Panel3: TPanel
     Size.Height = 380.000000000000000000
     inherited Chart1: TChart
-      LeftAxis.Maximum = 910.000000000000000000
-      LeftAxis.Minimum = 445.000000000000000000
+      Foot.Font.StyleExt = {00040000000200000004000000}
+      Legend.Title.Font.StyleExt = {00070000000000000004000000}
+      SubFoot.Font.StyleExt = {00040000000200000004000000}
     end
     inherited Chart2: TChart
       Position.Y = 207.000000000000000000
-      LeftAxis.Maximum = 590.000000000000000000
-      LeftAxis.Minimum = 0.000000000000000000
+      Foot.Font.StyleExt = {00040000000200000004000000}
+      Legend.Title.Font.StyleExt = {00070000000000000004000000}
+      SubFoot.Font.StyleExt = {00040000000200000004000000}
     end
   end
 end

@@ -107,7 +107,7 @@ end;
 
 procedure TMult1.TrackBar1Change(Sender: TObject);
 begin
-  MtxDim := Round(TTrackBar(Sender).Value);
+  MtxDim := RoundToInt(TTrackBar(Sender).Value);
   StaticText1.Text := IntToStr(MtxDim);
 end;
 

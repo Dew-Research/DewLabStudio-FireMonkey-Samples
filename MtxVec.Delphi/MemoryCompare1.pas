@@ -209,7 +209,7 @@ end;
 
 procedure TMemComp1.TrackBar1Change(Sender: TObject);
 begin
-  Len := Round(TTrackBar(Sender).Value);
+  Len := RoundToInt(TTrackBar(Sender).Value);
   Label2.Text := IntToStr(Len);
 end;
 

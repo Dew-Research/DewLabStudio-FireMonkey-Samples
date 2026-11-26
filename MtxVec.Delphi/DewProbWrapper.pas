@@ -179,8 +179,8 @@ begin
   Result := NAN;
   case FDistType of
     distBeta: Result := BetaCDF(Value,FDistParams[0].Value,FDistParams[1].Value);
-    distBernoulli: Result := BernoulliCDF(Round(Value),FDistParams[0].Value);
-    distBinom: Result := BinomCDF(Round(Value),FDistParams[0].IntValue,FDistParams[1].Value);
+    distBernoulli: Result := BernoulliCDF(RoundToInt(Value),FDistParams[0].Value);
+    distBinom: Result := BinomCDF(RoundToInt(Value),FDistParams[0].IntValue,FDistParams[1].Value);
     distBOSEEINSTEIN: Result := BoseEinsteinCDF(Value,FDistParams[0].Value,FDistParams[1].Value);
     distCauchy: Result := CauchyCDF(Value,FDistParams[0].Value,FDistParams[1].Value);
     distChiSquare: Result := ChiSquareCDF(Value,FDistParams[0].IntValue);
@@ -192,32 +192,32 @@ begin
     distGamma: Result := GammaCDF(Value,FDistParams[0].Value,FDistParams[1].Value);
     distGenExtValue: Result := GenExtValueCDF(Value,FDistParams[0].Value,FDistParams[1].Value,FDistParams[2].Value);
     distGenPareto:  Result := GenParetoCDF(Value,FDistParams[0].Value,FDistParams[1].Value,FDistParams[2].Value);
-    distGeometric: Result := GeometricCDF(Round(Value),FDistParams[0].Value);
+    distGeometric: Result := GeometricCDF(RoundToInt(Value),FDistParams[0].Value);
     distGumbelMax: Result := GumbelCDF(Value,FDistParams[0].Value,FDistParams[1].Value,false);
     distGumbelMin: Result := GumbelCDF(Value,FDistParams[0].Value,FDistParams[1].Value,true);
-    distHypGeometric: Result := HypGeometricCDF(Round(Value),FDistParams[0].IntValue,FDistParams[1].IntValue,FDistParams[2].IntValue);
+    distHypGeometric: Result := HypGeometricCDF(RoundToInt(Value),FDistParams[0].IntValue,FDistParams[1].IntValue,FDistParams[2].IntValue);
     distInvChi2: Result := InverseChiSquareCDF(Value,FDistParams[0].IntValue);
     distInvGauss: Result := InverseGaussianCDF(Value,FDistParams[0].Value,FDistParams[1].Value);
     distJohnsonSB: Result := JohnsonSBCDF(Value,FDistParams[0].Value,FDistParams[1].Value,FDistParams[2].Value,FDistParams[3].Value);
     distJohnsonUB: Result := JohnsonUBCDF(Value,FDistParams[0].Value,FDistParams[1].Value,FDistParams[2].Value,FDistParams[3].Value);
     distLaplace: Result := LaplaceCDF(Value,FDistParams[0].Value,FDistParams[1].Value);
     distLogistic: Result := LogisticCDF(Value,FDistParams[0].Value,FDistParams[1].Value);
-    distLogarithmic: Result := LogarithmicCDF(Round(Value),FDistParams[0].Value);
+    distLogarithmic: Result := LogarithmicCDF(RoundToInt(Value),FDistParams[0].Value);
     distLogNormal: Result := LogNormalCDF(Value,FDistParams[0].Value,FDistParams[1].Value);
     distLogWeibull: Result := LogWeibullCDF(Value,FDistParams[0].Value,FDistParams[1].Value);
     distMaxwell: Result := MaxwellCDF(Value,FDistParams[0].Value);
-    distNegBinom: Result := NegBinomCDF(Round(Value),FDistParams[0].Value,FDistParams[1].Value);
+    distNegBinom: Result := NegBinomCDF(RoundToInt(Value),FDistParams[0].Value,FDistParams[1].Value);
     distNormal: Result := NormalCDF(Value,FDistParams[0].Value,FDistParams[1].Value);
     distPareto: Result := ParetoCDF(Value,FDistParams[0].Value,FDistParams[1].Value);
-    distPoisson: Result := PoissonCDF(Round(Value),FDistParams[0].Value);
+    distPoisson: Result := PoissonCDF(RoundToInt(Value),FDistParams[0].Value);
     distPower: Result := PowerCDF(Value,FDistParams[0].Value,FDistParams[1].Value);
     distRayleigh: Result := RayleighCDF(Value,FDistParams[0].Value);
     distStudent: Result := StudentCDF(Value,FDistParams[0].IntValue);
     distTriangular: Result := TriangularCDF(Value,FDistParams[0].Value,FDistParams[1].Value,FDistParams[2].Value);
     distUniform: Result := UniformCDF(Value,FDistParams[0].Value,FDistParams[1].Value);
-    distUniformD: Result := UniformDCDF(Round(Value),FDistParams[0].IntValue);
+    distUniformD: Result := UniformDCDF(RoundToInt(Value),FDistParams[0].IntValue);
     distWeibull: Result := WeibullCDF(Value,FDistParams[0].Value,FDistParams[1].Value);
-    distZipf: Result := ZipfCDF(Round(Value),FDistParams[0].Value,FDistParams[1].IntValue);
+    distZipf: Result := ZipfCDF(RoundToInt(Value),FDistParams[0].Value,FDistParams[1].IntValue);
   end;
 end;
 
@@ -336,8 +336,8 @@ begin
   Result := NAN;
   case FDistType of
     distBeta: Result := BetaPDF(Value,FDistParams[0].Value,FDistParams[1].Value);
-    distBernoulli: Result := BernoulliPDF(Round(Value),FDistParams[0].Value);
-    distBinom: Result := BinomPDF(Round(Value),FDistParams[0].IntValue,FDistParams[1].Value);
+    distBernoulli: Result := BernoulliPDF(RoundToInt(Value),FDistParams[0].Value);
+    distBinom: Result := BinomPDF(RoundToInt(Value),FDistParams[0].IntValue,FDistParams[1].Value);
     distBOSEEINSTEIN: Result := BoseEinsteinPDF(Value,FDistParams[0].Value,FDistParams[1].Value);
     distCauchy: Result := CauchyPDF(Value,FDistParams[0].Value,FDistParams[1].Value);
     distChiSquare: Result := ChiSquarePDF(Value,FDistParams[0].IntValue);
@@ -349,32 +349,32 @@ begin
     distGamma: Result := GammaPDF(Value,FDistParams[0].Value,FDistParams[1].Value);
     distGenExtValue: Result := GenExtValuePDF(Value,FDistParams[0].Value,FDistParams[1].Value,FDistParams[2].Value);
     distGenPareto:  Result := GenParetoPDF(Value,FDistParams[0].Value,FDistParams[1].Value,FDistParams[2].Value);
-    distGeometric: Result := GeometricPDF(Round(Value),FDistParams[0].Value);
+    distGeometric: Result := GeometricPDF(RoundToInt(Value),FDistParams[0].Value);
     distGumbelMax: Result := GumbelPDF(Value,FDistParams[0].Value,FDistParams[1].Value,false);
     distGumbelMin: Result := GumbelPDF(Value,FDistParams[0].Value,FDistParams[1].Value,true);
-    distHypGeometric: Result := HypGeometricPDF(Round(Value),FDistParams[0].IntValue,FDistParams[1].IntValue,FDistParams[2].IntValue);
+    distHypGeometric: Result := HypGeometricPDF(RoundToInt(Value),FDistParams[0].IntValue,FDistParams[1].IntValue,FDistParams[2].IntValue);
     distInvChi2: Result := InverseChiSquarePDF(Value,FDistParams[0].IntValue);
     distInvGauss: Result := InverseGaussianPDF(Value,FDistParams[0].Value,FDistParams[1].Value);
     distJohnsonSB: Result := JohnsonSBPDF(Value,FDistParams[0].Value,FDistParams[1].Value,FDistParams[2].Value,FDistParams[3].Value);
     distJohnsonUB: Result := JohnsonUBPDF(Value,FDistParams[0].Value,FDistParams[1].Value,FDistParams[2].Value,FDistParams[3].Value);
     distLaplace: Result := LaplacePDF(Value,FDistParams[0].Value,FDistParams[1].Value);
-    distLogarithmic: Result := LogarithmicPDF(Round(Value),FDistParams[0].Value);
+    distLogarithmic: Result := LogarithmicPDF(RoundToInt(Value),FDistParams[0].Value);
     distLogistic: Result := LogisticPDF(Value,FDistParams[0].Value,FDistParams[1].Value);
     distLogNormal: Result := LogNormalPDF(Value,FDistParams[0].Value,FDistParams[1].Value);
     distLogWeibull: Result := LogWeibullPDF(Value,FDistParams[0].Value,FDistParams[1].Value);
     distMaxwell: Result := MaxwellPDF(Value,FDistParams[0].Value);
-    distNegBinom: Result := NegBinomPDF(Round(Value),FDistParams[0].Value,FDistParams[1].Value);
+    distNegBinom: Result := NegBinomPDF(RoundToInt(Value),FDistParams[0].Value,FDistParams[1].Value);
     distNormal: Result := NormalPDF(Value,FDistParams[0].Value,FDistParams[1].Value);
     distPareto: Result := ParetoPDF(Value,FDistParams[0].Value,FDistParams[1].Value);
-    distPoisson: Result := PoissonPDF(Round(Value),FDistParams[0].Value);
+    distPoisson: Result := PoissonPDF(RoundToInt(Value),FDistParams[0].Value);
     distPower: Result := PowerPDF(Value,FDistParams[0].Value,FDistParams[1].Value);
     distRayleigh: Result := RayleighPDF(Value,FDistParams[0].Value);
     distStudent: Result := StudentPDF(Value,FDistParams[0].IntValue);
     distTriangular: Result := TriangularPDF(Value,FDistParams[0].Value,FDistParams[1].Value,FDistParams[2].Value);
     distUniform: Result := UniformPDF(Value,FDistParams[0].Value,FDistParams[1].Value);
-    distUniformD: Result := UniformDPDF(Round(Value),FDistParams[0].IntValue);
+    distUniformD: Result := UniformDPDF(RoundToInt(Value),FDistParams[0].IntValue);
     distWeibull: Result := WeibullPDF(Value,FDistParams[0].Value,FDistParams[1].Value);
-    distZipf: Result := ZipfPDF(Round(Value),FDistParams[0].Value,FDistParams[1].IntValue);
+    distZipf: Result := ZipfPDF(RoundToInt(Value),FDistParams[0].Value,FDistParams[1].IntValue);
   end;
 end;
 
@@ -1205,7 +1205,7 @@ end;
 
 function TProbParameter.IntValue: integer;
 begin
-  Result := Round(FValue);
+  Result := RoundToInt(FValue);
 end;
 
 procedure TProbParameter.SetName(const Value: String);

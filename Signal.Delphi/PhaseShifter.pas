@@ -79,7 +79,7 @@ implementation
 
 {$R *.FMX}
 
-uses OptimalFir, SignalUtils, FmxMTxVecTee, AbstractMtxVec;
+uses OptimalFIR, SignalUtils, FmxMTxVecTee, AbstractMtxVec;
 
 procedure TPhaseShifterForm.SpectrumEditButtonClick(Sender: TObject);
 begin

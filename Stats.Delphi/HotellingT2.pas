@@ -306,7 +306,7 @@ begin
       else T2 := Statistics.HotellingT2Two(X1,X2,Signif,hRes,v,nil,true,Alpha);
       T2Total := T2;
       df1 := X1.Cols;
-      df2 := Trunc(v);
+      df2 := TruncToInt(v);
       st := st + FormatSample(FormatString,T2)+#9+IntToStr(df1)+#9+IntToStr(df2)+#9+FormatSample(FormatString,Signif);
       if Hres = hrNotReject then st := st+#9+'Accept' else st := st+#9+'Reject';
       RichEdit.Lines.Add(st);

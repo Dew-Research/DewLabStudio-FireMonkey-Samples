@@ -152,14 +152,10 @@ inherited LQRPoly: TLQRPoly
     Legend.Title.Font.StyleExt = {00070000000000000004000000}
     SubFoot.Font.StyleExt = {00040000000200000004000000}
     Title.Visible = False
-    BottomAxis.Maximum = 24.000000000000000000
-    LeftAxis.Maximum = 973.625000000000000000
-    LeftAxis.Minimum = 573.874687500000100000
     BevelOuter = bvLowered
     Size.Width = 687.000000000000000000
     Size.Height = 231.000000000000000000
     object Series1: TPointSeries
-      HoverElement = [heCurrent]
       Title = 'Original data'
       ClickableLine = False
       Pointer.Brush.Gradient.EndColor = claRed
@@ -177,7 +173,6 @@ inherited LQRPoly: TLQRPoly
       Top = 30
     end
     object Series2: TLineSeries
-      HoverElement = [heCurrent]
       Title = 'Fitted polynomial'
       Brush.BackColor = x00FFFFFF
       Pointer.InflateMargins = True
@@ -190,7 +185,6 @@ inherited LQRPoly: TLQRPoly
       Top = 30
     end
     object Series3: TLineSeries
-      HoverElement = [heCurrent]
       SeriesColor = claBlack
       Title = 'YCalc + Delta'
       Brush.BackColor = x00FFFFFF
@@ -205,7 +199,6 @@ inherited LQRPoly: TLQRPoly
       Top = 36
     end
     object Series4: TLineSeries
-      HoverElement = [heCurrent]
       SeriesColor = claBlack
       Title = 'YCalc - Delta'
       Brush.BackColor = x00FFFFFF

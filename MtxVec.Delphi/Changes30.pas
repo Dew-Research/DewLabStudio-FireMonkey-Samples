@@ -33,6 +33,23 @@ begin
 
   With RichEdit1.Lines, RichEdit1 do
   begin
+    Add('   List of new features in v6.4.1 (November 2026):');
+    Add('');
+    Add('   General:');
+    Add('   *   Vector math in assembler, a direct replacement for Intel IPP and oneMKL VML: 41 real and 16 complex functions, typically within 1 ULP, with AVX-512 (Win64, RAD Studio 13 Florence), AVX2 and SSE4.2 code paths. On average 2.39x faster than Intel IPP ' + 'VML for the real functions and 26.8x for the complex ones. Compiled into the executable, the 41 real functions in both precisions take 1.03 MB on Win64 and 0.75 MB on Win32, where the DLLs they replace (the double and the single precision VML DLLs and ' + 'the optional MKL VML DLL) take 44.8 MB on Win64 and 39.1 MB on Win32, 83.9 MB in all.');
+    Add('   *   The scalar math library has been further improved with a CPU branch-(mis)prediction aware design. Where it matched the reference, the best implementation Intel ICX 2026 provides, or was up to 20% faster, it is now about 2x faster across a wide ' + 'range of math functions (0.56x the reference''s time over 352 function and variant cases).');
+    Add('   *   Random number generator library on par with or faster than Intel oneAPI VSL: the MRG32k3a, MCG31m1, MCG59 and Philox4x32-10 generators and the distributions run without dependence upon Intel MKL.');
+    Add('   *   New Substring string library (Substr.pas, RAD Studio 10.4 and newer, Windows targets): an allocation-free UTF-16 string type that scales linearly with core count when multithreaded. Converting floating-point numbers to text runs 43x faster on 16 ' + 'cores, and on one thread 233 of 271 measured operations are at least as fast as with the Delphi string.');
+    Add('   *   Round and Trunc. No ambiguity: each rounding function''s name states its rounding rule, the type of its result and its precision, and the rule is written into the instruction, so the result does not depend on the processor''s rounding mode. Better ' + 'performance: a line pays only for the conversion it asks for; a rounded value stays a floating-point number, RoundToInt and RoundToInt64 (and TruncToInt, TruncToInt64) give the integer at the width asked for, and the f forms round single precision as ' + 'single. One behaviour across languages: Round, Trunc, Ceil and Floor return the rounded value, as their counterparts in C, C++ and C# do. The compiler shows every line to update.');
+    Add('   *   Support for RAD Studio 13.2.');
+    Add('   *   More than 150 accuracy, stability and performance defects fixed.');
+    Add('');
+    Add('   MtxVec Core:');
+    Add('   *   Full LAPACK implementation, the Netlib LAPACK 3.12.1 routines in real, complex and mixed precision, validated by the Netlib test suite.');
+    Add('   *   The FastLib sub-group of 190 functions written in SSE4.2/AVX2 assembler with about 400,000 lines roughly matching Intel IPP in performance on x86/x64.');
+    Add('   *   Vector math, Substring, the scalar math library and the random generators, with their AVX-512 and AVX2 implementations, together substantially improve the overall performance and accuracy experience, at an extremely modest deployment size increase ' + 'of less than 5 MB.');
+    Add('');
+
     Add('   List of new features in v6.4 (May 2026):');
     Add('');
     Add('   Math387.pas:');

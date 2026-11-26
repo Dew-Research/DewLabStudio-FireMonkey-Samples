@@ -12,7 +12,7 @@ uses
   FMX.Types,
   FMX.Controls,
   FMX.Forms,
-  FMX.Header, Math387, MtxForLoop, OpenCL_Dynamic, clMtxVec,  AbstractMtxVec,
+  FMX.Header, Math387, MtxForLoop, OpenCL_Dynamic, ClMtxVec,  AbstractMtxVec,
   FMX.Memo, FMX.ListBox,
   FMX.Layouts,
   FMX.StdCtrls,
@@ -50,7 +50,7 @@ var
 
 implementation
 
-uses FmxMtxVecEdit, MtxVec,  StringVar, MtxExpr, clMtxExpr, ZLib, MtxVecInt, PlatformHelpers;
+uses FmxMtxVecEdit, MtxVec,  StringVar, MtxExpr, ClMtxExpr, ZLib, MtxVecInt, PlatformHelpers;
 
 {$R *.FMX}
 
@@ -138,7 +138,7 @@ begin
 
     clPlatform.UnmarkThreads;
     selectedDevice := clPlatform[PlatformListBox.ItemIndex].Device[DeviceListBox.ItemIndex];
-    SelectedDevice.Cache.SetCacheSize(50, Round(VectorLen), 50, 50);
+    SelectedDevice.Cache.SetCacheSize(50, RoundToInt(VectorLen), 50, 50);
     SelectedDevice.CommandQueue[0].MarkThread; { UserThread := GetCurrentThreadID; }
 
     CreateCustom;
@@ -188,7 +188,7 @@ begin
         ResetCursor;
     end;
 
-    VectorLen := Round(Exp2(19));
+    VectorLen := Exp2Int(19);
     VectorLengthBox.ItemIndex := VectorLengthBox.Items.IndexOf(IntToStr(VectorLen));
 end;
 

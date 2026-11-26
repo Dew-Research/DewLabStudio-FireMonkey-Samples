@@ -117,7 +117,7 @@ var ToneState: TToneState;
     Work, Forecast: Vector;
     ConfInt: double;
 begin
-    Forecast.Size(Round(SignalRead1.Length*1.5));
+    Forecast.Size(RoundToInt(SignalRead1.Length*1.5));
     Forecast.SetZero;
     Work.Size(Forecast);
     for i := 0 to SpectrumAnalyzer1.Peaks.List.Count - 1 do

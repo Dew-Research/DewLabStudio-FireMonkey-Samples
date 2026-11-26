@@ -85,7 +85,7 @@ inherited CopyComp: TCopyComp
     Size.PlatformDefault = False
     ColorPaletteIndex = 13
     object Series1: TBarSeries
-      HoverElement = []
+      Marks.OnTop = True
       Title = 'Delphi'
       XValues.Name = 'X'
       XValues.Order = loAscending
@@ -95,7 +95,7 @@ inherited CopyComp: TCopyComp
       Top = 51
     end
     object Series2: TBarSeries
-      HoverElement = []
+      Marks.OnTop = True
       Title = 'MtxVec'
       XValues.Name = 'X'
       XValues.Order = loAscending

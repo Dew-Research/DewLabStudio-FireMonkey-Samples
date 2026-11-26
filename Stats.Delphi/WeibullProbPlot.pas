@@ -16,6 +16,7 @@ uses
   Fmx.StdCtrls,
   FMX.Header,
   FMX.Dialogs,
+  FMX.DialogService,
   Basic_Form,
   FMXTee.Tools,
   FMX.Controls,
@@ -71,29 +72,36 @@ begin
 end;
 
 procedure TfrmWeibullProb.Button1Click(Sender: TObject);
-var ResStr: String;
-    a,b: TSample;
+var Defaults: TArray<string>;
 begin
-  ResStr := InputBox('Data size','Number of points to be generated : ','100');
-  try
-    Data.Size(StrToInt(ResStr));
-  except
-    Data.Size(100);
-  end;
-  ResStr := InputBox('a','a: ',FormatFloat('0.00',3.0));
-  try
-    a := StrToFloat(ResStr);
-  except
-    a := 3.0;
-  end;
-  ResStr := InputBox('b','b: ',FormatFloat('0.00',2.2));
-  try
-    b := StrToFloat(ResStr);
-  except
-    b := 2.2;
-  end;
-  RandomWeibull(a,b,Data);
-  Recalc;
+  Defaults := ['100', FormatFloat('0.00',3.0), FormatFloat('0.00',2.2)];
+  TDialogService.InputQuery('Weibull data', ['Number of points to be generated : ', 'a: ', 'b: '], Defaults,
+    procedure(const AResult: TModalResult; const AValues: array of string)
+    var ResStr: TArray<string>;
+        a,b: TSample;
+        i: Integer;
+    begin
+      ResStr := Copy(Defaults);
+      if AResult = mrOk then
+        for i := 0 to High(ResStr) do ResStr[i] := AValues[i];
+      try
+        Data.Size(StrToInt(ResStr[0]));
+      except
+        Data.Size(100);
+      end;
+      try
+        a := StrToFloat(ResStr[1]);
+      except
+        a := 3.0;
+      end;
+      try
+        b := StrToFloat(ResStr[2]);
+      except
+        b := 2.2;
+      end;
+      RandomWeibull(a,b,Data);
+      Recalc;
+    end);
 end;
 
 procedure TfrmWeibullProb.Recalc;

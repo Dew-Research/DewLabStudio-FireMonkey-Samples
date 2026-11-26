@@ -80,7 +80,7 @@ var
 
 implementation
 
-uses SignalUtils, Math387;
+uses SignalUtils, Math387, FMX.DialogService;
 
 {$R *.FMX}
 
@@ -142,21 +142,26 @@ begin
 end;
 
 procedure TGeneratorDemoForm.ToolButton2Click(Sender: TObject);
-var n,i: integer;
+const DefaultLength = '100000';
 begin
      SaveDialog.Filter := FileSignal.SignalDialogFilter;
      if SaveDialog.Execute then
      begin
          SignalWrite.FileName := SaveDialog.FileName;
          if SignalWrite.FileFormat = ffWav then SignalWrite.Precision := prSmallInt;
-         N := StrToInt(InputBox('Define file length', 'Samples count', '100000'));
-         SignalGenerator1.Sounds.Template[0].Continuous := True;
-         for i := 0 to (N div SignalGenerator1.Length)-1 do SignalWrite.Pull;
-         SignalGenerator1.Update;
-         SignalGenerator1.Data.Resize(N mod SignalGenerator1.Length);
-         SignalWrite.Update;
-         SignalWrite.CloseFile;
-         SignalGenerator1.Data.Length := 1024;
+         TDialogService.InputQuery('Define file length', ['Samples count'], [DefaultLength],
+             procedure(const AResult: TModalResult; const AValues: array of string)
+             var n,i: integer;
+             begin
+                 if AResult = mrOk then N := StrToInt(AValues[0]) else N := StrToInt(DefaultLength);
+                 SignalGenerator1.Sounds.Template[0].Continuous := True;
+                 for i := 0 to (N div SignalGenerator1.Length)-1 do SignalWrite.Pull;
+                 SignalGenerator1.Update;
+                 SignalGenerator1.Data.Resize(N mod SignalGenerator1.Length);
+                 SignalWrite.Update;
+                 SignalWrite.CloseFile;
+                 SignalGenerator1.Data.Length := 1024;
+             end);
      end;
 end;
 

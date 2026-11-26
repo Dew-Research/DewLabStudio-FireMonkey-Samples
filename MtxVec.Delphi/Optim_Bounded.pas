@@ -239,7 +239,7 @@ begin
     tol := StrToSample(Edit1.Text);
     if tol < 1E-14 then tol := 1E-14;
 
-    maxiter := round(Edit2.Value);
+    maxiter := RoundToInt(Edit2.Value);
     if CheckBox1.IsChecked then
       Simplex( OptObjFun, pars, [], [expr,iVariables], Lb, UB, fMin, StopReason, mvDouble, maxiter, tol, Memo1.Lines)
     else

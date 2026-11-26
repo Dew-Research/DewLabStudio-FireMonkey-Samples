@@ -75,7 +75,7 @@ var
 
 implementation
 
-uses Math387, MtxVec, OptimalFir, FmxMtxVecTee, AbstractMtxVec;
+uses Math387, MtxVec, OptimalFIR, FmxMtxVecTee, AbstractMtxVec;
 
 {$R *.FMX}
 
@@ -127,7 +127,7 @@ begin
     RemoveDC(Signal1.Data); //should be FIR filter, but this will work also
     RemoveDC(Signal2.Data); //should be FIR filter, but this will work also
     a.Hilbert(Signal1.Data);
-    a.SetSubRange(Trunc(a.Length*0.01),Trunc(a.Length*0.8)); //leave out the edges, because they are bad... (rectangular window ripple effect)
+    a.SetSubRange(TruncToInt(a.Length*0.01),TruncToInt(a.Length*0.8)); //leave out the edges, because they are bad... (rectangular window ripple effect)
 
     a.CplxToReal(Re,Im);
 //    a.CartToPolar(Re,Im);
@@ -136,7 +136,7 @@ begin
     DrawValues(Re,Im,LeftPhaseChart.Series[0]); //angle is x
     a.SetFullRange;
     a.Hilbert(Signal2.Data);
-    a.SetSubRange(Trunc(a.Length*0.01),Trunc(a.Length*0.8)); //leave out the edges, because they are bad... (rectangular window ripple effect)
+    a.SetSubRange(TruncToInt(a.Length*0.01),TruncToInt(a.Length*0.8)); //leave out the edges, because they are bad... (rectangular window ripple effect)
     a.CplxToReal(Re, Im);
 //    a.CartToPolar(Re,Im);
 //    Im := Im*(180/Pi); //from radians to degrees

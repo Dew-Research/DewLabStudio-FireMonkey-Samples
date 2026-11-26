@@ -30,7 +30,7 @@ uses
   FMX.Header,
   Basic2,
   FmxValueEditorForm, MtxParseClass, MtxParseExpr, MtxBaseComp,
-  FMX.Controls.Presentation, FMX.ScrollBox;
+  FMX.Controls.Presentation, FMX.ScrollBox, FMX.Memo.Types;
 
 
 
@@ -176,8 +176,8 @@ constructor TfrmParserUsage.Create(AOwner: TComponent);
     fValueEditor.Visible:= FALSE;
     fValueEditor.Position := {$IFDEF D21} TFormPosition.ScreenCenter; {$ELSE} TFormPosition.poScreenCenter;{$ENDIF}
 
-    fValueEditor.Width:= Round(cbExamples.Position.X + cbExamples.Width - btn7.Position.X + 24);
-    fValueEditor.Height:= Round(lbResults.Position.Y + lbResults.Height - btn7.Position.Y + 24);
+    fValueEditor.Width := RoundToInt(cbExamples.Position.X + cbExamples.Width - btn7.Position.X + 24);
+    fValueEditor.Height := RoundToInt(lbResults.Position.Y + lbResults.Height - btn7.Position.Y + 24);
     fValueEditor.btnOk.OnClick:= OnEditOk;
     fValueEditor.btnCancel.OnClick:= OnEditCancel;
   end;

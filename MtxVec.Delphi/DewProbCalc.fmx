@@ -138,31 +138,10 @@ object frmProbCalc: TfrmProbCalc
           '')
         Title.AdjustFrame = False
         BottomAxis.Grid.Visible = False
-        BottomAxis.LogarithmicBase = 10.000000000000000000
-        BottomAxis.Maximum = 24.000000000000000000
-        BottomAxis.EndPosition = 100.000000000000000000
-        DepthAxis.LogarithmicBase = 10.000000000000000000
-        DepthAxis.Maximum = 0.500000000000000000
-        DepthAxis.Minimum = -0.500000000000000000
-        DepthAxis.EndPosition = 100.000000000000000000
-        DepthTopAxis.LogarithmicBase = 10.000000000000000000
-        DepthTopAxis.Maximum = 0.500000000000000000
-        DepthTopAxis.Minimum = -0.500000000000000000
-        DepthTopAxis.EndPosition = 100.000000000000000000
         LeftAxis.Grid.Visible = False
-        LeftAxis.LogarithmicBase = 10.000000000000000000
-        LeftAxis.Maximum = 885.000000000000000000
-        LeftAxis.Minimum = 557.500000000000000000
-        LeftAxis.EndPosition = 100.000000000000000000
         LeftAxis.Title.Caption = 'PDF'
         RightAxis.Grid.Visible = False
-        RightAxis.LogarithmicBase = 10.000000000000000000
-        RightAxis.EndPosition = 100.000000000000000000
         RightAxis.Title.Caption = 'CDF'
-        RightAxis.ZPosition = 100.000000000000000000
-        TopAxis.LogarithmicBase = 10.000000000000000000
-        TopAxis.EndPosition = 100.000000000000000000
-        TopAxis.ZPosition = 100.000000000000000000
         View3D = False
         View3DWalls = False
         Zoom.Brush.Kind = None
@@ -488,38 +467,6 @@ object frmProbCalc: TfrmProbCalc
           Size.Height = 32.000000000000000000
         end
       end
-    end
-  end
-  object ActionList: TActionList
-    Left = 462
-    Top = 114
-    object aPDF: TAction
-      AutoCheck = True
-      Text = 'PDF'
-      Checked = True
-      GroupIndex = 1
-      OnExecute = aPDFExecute
-    end
-    object aCDF: TAction
-      AutoCheck = True
-      Text = 'CDF'
-      GroupIndex = 1
-      OnExecute = aCDFExecute
-    end
-    object aICDF: TAction
-      AutoCheck = True
-      Text = 'ICDF'
-      GroupIndex = 1
-      OnExecute = aICDFExecute
-    end
-    object aClearAll: TAction
-      Text = 'Clear all'
-      OnExecute = aClearAllExecute
-      OnUpdate = aClearAllUpdate
-    end
-    object aCalc: TAction
-      Text = 'Calculate'
-      OnExecute = aCalcExecute
     end
   end
   object StyleBook2: TStyleBook
@@ -1854,5 +1801,37 @@ object frmProbCalc: TfrmProbCalc
       end>
     Left = 319
     Top = 630
+  end
+  object ActionList: TActionList
+    Left = 462
+    Top = 114
+    object aPDF: TAction
+      AutoCheck = True
+      Text = 'PDF'
+      Checked = True
+      GroupIndex = 1
+      OnExecute = aPDFExecute
+    end
+    object aCDF: TAction
+      AutoCheck = True
+      Text = 'CDF'
+      GroupIndex = 1
+      OnExecute = aCDFExecute
+    end
+    object aICDF: TAction
+      AutoCheck = True
+      Text = 'ICDF'
+      GroupIndex = 1
+      OnExecute = aICDFExecute
+    end
+    object aClearAll: TAction
+      Text = 'Clear all'
+      OnExecute = aClearAllExecute
+      OnUpdate = aClearAllUpdate
+    end
+    object aCalc: TAction
+      Text = 'Calculate'
+      OnExecute = aCalcExecute
+    end
   end
 end

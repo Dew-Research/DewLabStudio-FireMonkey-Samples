@@ -1,12 +1,12 @@
 ﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
     <PropertyGroup>
         <ProjectGuid>{FF38E9A6-D564-41A4-ABFF-45E17BBB7A1C}</ProjectGuid>
-        <ProjectVersion>20.3</ProjectVersion>
+        <ProjectVersion>20.5</ProjectVersion>
         <FrameworkType>FMX</FrameworkType>
         <MainSource>FmxMtxVecDemoW32_D37.dpr</MainSource>
         <Base>True</Base>
-        <Config Condition="'$(Config)'==''">Release</Config>
-        <Platform Condition="'$(Platform)'==''">Win64</Platform>
+        <Config Condition="'$(Config)'==''">Debug</Config>
+        <Platform Condition="'$(Platform)'==''">Win32</Platform>
         <TargetedPlatforms>693395</TargetedPlatforms>
         <AppType>Application</AppType>
         <ProjectName Condition="'$(ProjectName)'==''">FmxMtxVecDemoW32_D37</ProjectName>
@@ -216,7 +216,7 @@ $(PostBuildEvent)]]></PostBuildEvent>
         <Android_SplashImage640>$(BDS)\bin\Artwork\Android\FM_SplashImage_640x480.png</Android_SplashImage640>
         <Android_LauncherIcon96>$(BDS)\bin\Artwork\Android\FM_LauncherIcon_96x96.png</Android_LauncherIcon96>
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
-        <VerInfo_Keys>package=com.embarcadero.$(MSBuildProjectName);label=$(MSBuildProjectName);versionCode=1;versionName=1.0.0;persistent=False;restoreAnyVersion=False;installLocation=preferExternal;largeHeap=False;theme=TitleBar;hardwareAccelerated=true;apiKey=;minSdkVersion=23;targetSdkVersion=35</VerInfo_Keys>
+        <VerInfo_Keys>package=com.embarcadero.$(MSBuildProjectName);label=$(MSBuildProjectName);versionCode=1;versionName=1.0.0;persistent=False;restoreAnyVersion=False;installLocation=preferExternal;largeHeap=False;theme=TitleBar;hardwareAccelerated=true;apiKey=;minSdkVersion=24;targetSdkVersion=36</VerInfo_Keys>
         <Android_SplashImage960>$(BDS)\bin\Artwork\Android\FM_SplashImage_960x720.png</Android_SplashImage960>
         <Android_LauncherIcon36>$(BDS)\bin\Artwork\Android\FM_LauncherIcon_36x36.png</Android_LauncherIcon36>
         <BT_BuildType>Debug</BT_BuildType>
@@ -229,7 +229,7 @@ $(PostBuildEvent)]]></PostBuildEvent>
         <VerInfo_InstallLocation>preferExternal</VerInfo_InstallLocation>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Base_Android64)'!=''">
-        <VerInfo_Keys>package=com.embarcadero.$(MSBuildProjectName);label=$(MSBuildProjectName);versionCode=1;versionName=1.0.0;persistent=False;restoreAnyVersion=False;installLocation=preferExternal;largeHeap=False;theme=TitleBar;hardwareAccelerated=true;apiKey=;minSdkVersion=23;targetSdkVersion=35</VerInfo_Keys>
+        <VerInfo_Keys>package=com.embarcadero.$(MSBuildProjectName);label=$(MSBuildProjectName);versionCode=1;versionName=1.0.0;persistent=False;restoreAnyVersion=False;installLocation=preferExternal;largeHeap=False;theme=TitleBar;hardwareAccelerated=true;apiKey=;minSdkVersion=24;targetSdkVersion=36</VerInfo_Keys>
         <BT_BuildType>Debug</BT_BuildType>
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
         <Base_Android>true</Base_Android>
@@ -345,9 +345,10 @@ $(PostBuildEvent)]]></PostBuildEvent>
         <UWP_DelphiLogo150>$(BDS)\bin\Artwork\Windows\UWP\delphi_UwpDefault_150.png</UWP_DelphiLogo150>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_1)'!=''">
+        <DCC_Assertions>false</DCC_Assertions>
         <DCC_Define>DEBUG;$(DCC_Define)</DCC_Define>
         <DCC_DebugDCUs>true</DCC_DebugDCUs>
-        <DCC_Optimize>false</DCC_Optimize>
+        <DCC_Optimize>true</DCC_Optimize>
         <DCC_GenerateStackFrames>true</DCC_GenerateStackFrames>
         <DCC_DebugInfoInExe>true</DCC_DebugInfoInExe>
         <DCC_RemoteDebug>true</DCC_RemoteDebug>
@@ -715,10 +716,10 @@ $(PostBuildEvent)]]></PostBuildEvent>
         <BorlandProject>
             <Delphi.Personality>
                 <Excluded_Packages>
-                    <Excluded_Packages Name="$(BDSBIN)\bcboffice2k370.bpl">Embarcadero C++Builder Office 2000 Servers Package</Excluded_Packages>
-                    <Excluded_Packages Name="$(BDSBIN)\bcbofficexp370.bpl">Embarcadero C++Builder Office XP Servers Package</Excluded_Packages>
                     <Excluded_Packages Name="$(BDSBIN)\dcloffice2k370.bpl">Microsoft Office 2000 Sample Automation Server Wrapper Components</Excluded_Packages>
                     <Excluded_Packages Name="$(BDSBIN)\dclofficexp370.bpl">Microsoft Office XP Sample Automation Server Wrapper Components</Excluded_Packages>
+                    <Excluded_Packages Name="$(BDSBIN)\bcboffice2k370.bpl">Embarcadero C++Builder Office 2000 Servers Package</Excluded_Packages>
+                    <Excluded_Packages Name="$(BDSBIN)\bcbofficexp370.bpl">Embarcadero C++Builder Office XP Servers Package</Excluded_Packages>
                 </Excluded_Packages>
                 <Source>
                     <Source Name="MainSource">FmxMtxVecDemoW32_D37.dpr</Source>
@@ -890,87 +891,87 @@ $(PostBuildEvent)]]></PostBuildEvent>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.dsp.6.3.0.so" Configuration="Debug" Class="File">
+                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.dsp.6.4.0.so" Configuration="Debug" Class="File">
                     <Platform Name="Linux64">
-                        <RemoteName>libmtxvec.dsp.6.3.0.so</RemoteName>
+                        <RemoteName>libmtxvec.dsp.6.4.0.so</RemoteName>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.dsp.6.3.0.so" Configuration="Release" Class="File">
+                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.dsp.6.4.0.so" Configuration="Release" Class="File">
                     <Platform Name="Linux64">
-                        <RemoteName>libmtxvec.dsp.6.3.0.so</RemoteName>
+                        <RemoteName>libmtxvec.dsp.6.4.0.so</RemoteName>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.fft.6.3.0.so" Configuration="Debug" Class="File">
+                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.fft.6.4.0.so" Configuration="Debug" Class="File">
                     <Platform Name="Linux64">
-                        <RemoteName>libmtxvec.fft.6.3.0.so</RemoteName>
+                        <RemoteName>libmtxvec.fft.6.4.0.so</RemoteName>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.fft.6.3.0.so" Configuration="Release" Class="File">
+                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.fft.6.4.0.so" Configuration="Release" Class="File">
                     <Platform Name="Linux64">
-                        <RemoteName>libmtxvec.fft.6.3.0.so</RemoteName>
+                        <RemoteName>libmtxvec.fft.6.4.0.so</RemoteName>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.lapackd.6.3.0.so" Configuration="Debug" Class="File">
+                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.lapackd.6.4.0.so" Configuration="Debug" Class="File">
                     <Platform Name="Linux64">
-                        <RemoteName>libmtxvec.lapackd.6.3.0.so</RemoteName>
+                        <RemoteName>libmtxvec.lapackd.6.4.0.so</RemoteName>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.lapackd.6.3.0.so" Configuration="Release" Class="File">
+                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.lapackd.6.4.0.so" Configuration="Release" Class="File">
                     <Platform Name="Linux64">
-                        <RemoteName>libmtxvec.lapackd.6.3.0.so</RemoteName>
+                        <RemoteName>libmtxvec.lapackd.6.4.0.so</RemoteName>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.lapacks.6.3.0.so" Configuration="Debug" Class="File">
+                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.lapacks.6.4.0.so" Configuration="Debug" Class="File">
                     <Platform Name="Linux64">
-                        <RemoteName>libmtxvec.lapacks.6.3.0.so</RemoteName>
+                        <RemoteName>libmtxvec.lapacks.6.4.0.so</RemoteName>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.lapacks.6.3.0.so" Configuration="Release" Class="File">
+                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.lapacks.6.4.0.so" Configuration="Release" Class="File">
                     <Platform Name="Linux64">
-                        <RemoteName>libmtxvec.lapacks.6.3.0.so</RemoteName>
+                        <RemoteName>libmtxvec.lapacks.6.4.0.so</RemoteName>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.random.6.3.0.so" Configuration="Debug" Class="File">
+                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.random.6.4.0.so" Configuration="Debug" Class="File">
                     <Platform Name="Linux64">
-                        <RemoteName>libmtxvec.random.6.3.0.so</RemoteName>
+                        <RemoteName>libmtxvec.random.6.4.0.so</RemoteName>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.random.6.3.0.so" Configuration="Release" Class="File">
+                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.random.6.4.0.so" Configuration="Release" Class="File">
                     <Platform Name="Linux64">
-                        <RemoteName>libmtxvec.random.6.3.0.so</RemoteName>
+                        <RemoteName>libmtxvec.random.6.4.0.so</RemoteName>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.vmld.6.3.0.so" Configuration="Debug" Class="File">
+                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.vmld.6.4.0.so" Configuration="Debug" Class="File">
                     <Platform Name="Linux64">
-                        <RemoteName>libmtxvec.vmld.6.3.0.so</RemoteName>
+                        <RemoteName>libmtxvec.vmld.6.4.0.so</RemoteName>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.vmld.6.3.0.so" Configuration="Release" Class="File">
+                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.vmld.6.4.0.so" Configuration="Release" Class="File">
                     <Platform Name="Linux64">
-                        <RemoteName>libmtxvec.vmld.6.3.0.so</RemoteName>
+                        <RemoteName>libmtxvec.vmld.6.4.0.so</RemoteName>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.vmls.6.3.0.so" Configuration="Debug" Class="File">
+                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.vmls.6.4.0.so" Configuration="Debug" Class="File">
                     <Platform Name="Linux64">
-                        <RemoteName>libmtxvec.vmls.6.3.0.so</RemoteName>
+                        <RemoteName>libmtxvec.vmls.6.4.0.so</RemoteName>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.vmls.6.3.0.so" Configuration="Release" Class="File">
+                <DeployFile LocalName="..\..\Dew Dlls\Linux64\libmtxvec.vmls.6.4.0.so" Configuration="Release" Class="File">
                     <Platform Name="Linux64">
-                        <RemoteName>libmtxvec.vmls.6.3.0.so</RemoteName>
+                        <RemoteName>libmtxvec.vmls.6.4.0.so</RemoteName>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
@@ -1823,6 +1824,9 @@ $(PostBuildEvent)]]></PostBuildEvent>
                     <Platform Name="Win64x">
                         <Operation>1</Operation>
                     </Platform>
+                    <Platform Name="WinARM64EC">
+                        <Operation>1</Operation>
+                    </Platform>
                 </DeployClass>
                 <DeployClass Name="ProjectiOSDeviceDebug">
                     <Platform Name="iOSDevice32">
@@ -1893,6 +1897,10 @@ $(PostBuildEvent)]]></PostBuildEvent>
                         <RemoteDir>Assets</RemoteDir>
                         <Operation>1</Operation>
                     </Platform>
+                    <Platform Name="WinARM64EC">
+                        <RemoteDir>Assets</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
                 </DeployClass>
                 <DeployClass Name="UWP_DelphiLogo44">
                     <Platform Name="Win32">
@@ -1900,6 +1908,10 @@ $(PostBuildEvent)]]></PostBuildEvent>
                         <Operation>1</Operation>
                     </Platform>
                     <Platform Name="Win64">
+                        <RemoteDir>Assets</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="WinARM64EC">
                         <RemoteDir>Assets</RemoteDir>
                         <Operation>1</Operation>
                     </Platform>
@@ -2117,6 +2129,7 @@ $(PostBuildEvent)]]></PostBuildEvent>
                 <ProjectRoot Platform="Win32" Name="$(PROJECTNAME)"/>
                 <ProjectRoot Platform="Win64" Name="$(PROJECTNAME)"/>
                 <ProjectRoot Platform="Win64x" Name="$(PROJECTNAME)"/>
+                <ProjectRoot Platform="WinARM64EC" Name="$(PROJECTNAME)"/>
             </Deployment>
             <Platforms>
                 <Platform value="Android">True</Platform>

@@ -158,7 +158,6 @@ inherited Mult1: TMult1
     Size.PlatformDefault = False
     ColorPaletteIndex = 13
     object Series1: TLineSeries
-      HoverElement = [heCurrent]
       Title = 'Delphi'
       Brush.BackColor = x00FFFFFF
       Pointer.InflateMargins = True
@@ -171,7 +170,6 @@ inherited Mult1: TMult1
       Top = 39
     end
     object Series2: TLineSeries
-      HoverElement = [heCurrent]
       Title = 'MtxVec'
       Brush.BackColor = x00FFFFFF
       Pointer.InflateMargins = True

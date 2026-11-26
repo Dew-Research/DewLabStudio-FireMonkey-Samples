@@ -13,7 +13,7 @@ uses
   Basic_Chart,
   MtxVec, Math387,
   FMXTee.Series, FMXTee.Engine, FMX.ListBox, FMX.Layouts, FMX.Memo,
-  FMX.Controls, FMXTee.Procs, FMXTee.Chart, FMX.Types, FMX.Dialogs,
+  FMX.Controls, FMXTee.Procs, FMXTee.Chart, FMX.Types, FMX.Dialogs, FMX.DialogService,
   FMX.ScrollBox, FMX.Controls.Presentation;
 
 type
@@ -37,7 +37,8 @@ type
     YCalc: TVec;
     Residuals: TVec;
     MsgText : String;
-  public                                         
+    procedure FitModel(Model, PolyDeg, DegNom, DegDenom: Integer);
+  public
     { Public declarations }
   end;
 
@@ -162,13 +163,58 @@ begin
 end;
 
 procedure TfrmModels.ComboBox1Change(Sender: TObject);
-var PolyDeg: Integer;
-    PolyStr: String;
-    DegNom, DegDenom: Integer;
-    i : Integer;
+var Model: Integer;
+begin
+  Model := ComboBox1.ItemIndex;
+  case Model of
+  3:  TDialogService.InputQuery('Polynomial degree', ['Enter poly degree : '], ['5'],
+        procedure(const AResult: TModalResult; const AValues: array of string)
+        var PolyStr: String;
+            PolyDeg: Integer;
+        begin
+          if AResult = mrOk then PolyStr := AValues[0] else PolyStr := '5';
+          try
+            PolyDeg := StrToInt(PolyStr);
+          except
+            PolyDeg := 5;
+          end;
+          FitModel(Model, PolyDeg, 0, 0);
+        end);
+  4:  TDialogService.InputQuery('Rational function', ['Enter nominator degree : ', 'Enter denominator degree : '], ['2', '4'],
+        procedure(const AResult: TModalResult; const AValues: array of string)
+        var NomStr, DenomStr: String;
+            DegNom, DegDenom: Integer;
+        begin
+          if AResult = mrOk then
+          begin
+            NomStr := AValues[0];
+            DenomStr := AValues[1];
+          end else
+          begin
+            NomStr := '2';
+            DenomStr := '4';
+          end;
+          try
+            DegNom := StrToInt(NomStr);
+          except
+            DegNom := 2;
+          end;
+          try
+            DegDenom := StrToInt(DenomStr);
+          except
+            DegDenom := 4;
+          end;
+          FitModel(Model, 0, DegNom, DegDenom);
+        end);
+  else FitModel(Model, 0, 0, 0);
+  end;
+end;
+
+procedure TfrmModels.FitModel(Model, PolyDeg, DegNom, DegDenom: Integer);
+var i : Integer;
     bvals: TSampleArray;
 begin
-  Case ComboBox1.ItemIndex of
+  Case Model of
   0:  begin { Y=B*Exp[A*X] }
         ExpFit(B,X,Y,nil);
         MsgText := 'Y='+FormatFloat('0.00;-0.00)',B.Values[0])+'*'+
@@ -191,12 +237,6 @@ begin
         PowerEval(bvals,X,YCalc);
       end;
   3:  begin { Poly fit }
-        PolyStr := InputBox('Polynomial degree','Enter poly degree : ','5');
-        try
-          PolyDeg := StrToInt(PolyStr);
-        except
-          PolyDeg := 5;
-        end;
         PolyFit(X,Y,PolyDeg,B);
         MsgText := 'Y=';
         for i := 0 to PolyDeg-1 do
@@ -205,18 +245,6 @@ begin
         PolyEval(X,B,YCalc);
       end;
   4:  begin { Rational function with constant term}
-        PolyStr := InputBox('Nominator degree','Enter nominator degree : ','2');
-        try
-          DegNom := StrToInt(PolyStr);
-        except
-          DegNom := 2;
-        end;
-        PolyStr := InputBox('Denominator degree','Enter denominator degree : ','4');
-        try
-          DegDenom := StrToInt(PolyStr);
-        except
-          DegDenom := 4;
-        end;
         FracFit(B,X,Y,DegNom,DegDenom,True,nil);
         FracEval(B,X,YCalc,DegNom,True);
         MsgText := 'Y=(';

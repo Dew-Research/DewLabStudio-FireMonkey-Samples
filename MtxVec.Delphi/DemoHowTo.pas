@@ -39,7 +39,7 @@ begin
     Add('   *   You can see the source code of each form by pressing the "Source Code" tab at the bottom of the form.');
     Add('   *   Each form can be recompiled as a standalone application. ' +
         'All you have to do is add the form to a newly created project and press F9.');
-    Add('   *   There are no code dependancies between individual forms. Each form is a ' +
+    Add('   *   There are no code dependencies between individual forms. Each form is a ' +
         'standalone working application and entire source required to implement the ' +
         'behaviour is implemented in that one unit.');
     Add('   *   Many forms have usage instructions at the top of the window.');

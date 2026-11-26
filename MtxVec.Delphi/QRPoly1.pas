@@ -65,7 +65,7 @@ Uses FmxMtxVecTee, AbstractMtxVec;
 procedure TLQRPoly.TrackBar1Change(Sender: TObject);
 begin
   inherited;
-  PolyOrder := Round(TTrackBar(Sender).Value);
+  PolyOrder := RoundToInt(TTrackBar(Sender).Value);
   Label2.Text := IntToStr(PolyOrder);
   Button2.Enabled := false;
   Button3.Enabled := false;
@@ -135,7 +135,7 @@ begin
   IntX.Ramp(0,1/Factor);
   PolyEval(intX,Coeff,R,DegF,L2R,intY,Delta);
   TimeElapsed := StopTimer*1000;
-  Label5.Text := IntToStr(Round(TimeElapsed))+ ' ms';
+  Label5.Text := IntToStr(RoundToInt(TimeElapsed))+ ' ms';
   DrawValues(intY,Series2,0,1/Factor,DownSize);
   DrawValues(intY - Delta,Series4,0,1/Factor,DownSize);
   DrawValues(IntY + Delta*2,Series3,0,1/Factor,DownSize);
@@ -145,7 +145,7 @@ end;
 
 procedure TLQRPoly.TrackBar2Change(Sender: TObject);
 begin
-  Factor := Round(TTrackBar(Sender).Value);
+  Factor := RoundToInt(TTrackBar(Sender).Value);
   Label3.Text := IntToStr(Factor);
   Button2.Enabled := false;
   Button3.Enabled := false;

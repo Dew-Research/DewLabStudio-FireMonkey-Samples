@@ -1,6 +1,6 @@
 (*The example is based on the tutorial
 written by Jose Manuel Rodriguez,
-Universidad Politecnica de Catalu�a, Spain
+Universidad Politecnica de Cataluna, Spain
 Based on the Technical Document by
 Juan Andrade-Cetto, "The Kalman Filter", March 2002 *)
 
@@ -126,7 +126,7 @@ procedure TKalmanFilterForm3.GenerateProcess(x: TMtx);
 var i: integer;
 begin
 
-   // x(k) = f (x(k � 1), u(k � 1), 0)
+   // x(k) = f (x(k - 1), u(k - 1), 0)
 
     i := KalmanFilter.Iter;
     x[0,0] := Math387.Sin( x[1,0]*(i - 1));

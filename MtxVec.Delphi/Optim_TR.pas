@@ -27,7 +27,7 @@ uses
   Fmx.StdCtrls,
   FMX.Header,
   Basic2, MtxVec, MtxExpr, Optimization, Math387, PlatformHelpers,
-  FMX.Controls.Presentation, FMX.ScrollBox;
+  FMX.Controls.Presentation, FMX.ScrollBox, FMX.Memo.Types;
 
 
 
@@ -107,7 +107,7 @@ begin
     IterArray[3] := IterArray[3] + BFGS(BananaScalar,NumericGradDifference,x,[],[],fMin,iHEss,stopREason,mvDouble, false,true,1000);
   end;
   TimeArray[3] := Math387.StopTimer*1000;
-  IterArray[3] := Round(IterArray[3]/NumRep);
+  IterArray[3] := RoundToInt(IterArray[3]/NumRep);
   if (stopReason=optResConverged) then
   begin
     Series1.Add(IterArray[3],'BFGS'+#13+'converged');
@@ -158,7 +158,7 @@ begin
     IterArray[5] := IterArray[5] + ConjGrad(BananaScalar,NumericGradDifference,x,[],[],fMin,stopREason,mvDouble,true,true,1500);
   end;
   TimeArray[5] := StopTimer*1000;
-  IterArray[5] := Round(IterArray[5]/NumRep);
+  IterArray[5] := RoundToInt(IterArray[5]/NumRep);
   if (stopReason=optResConverged) then
   begin
     Series1.Add(IterArray[5],'Fletcher'+#13+'converged');
@@ -186,7 +186,7 @@ begin
       IterArray[6] := IterArray[6] + ConjGrad(BananaScalar,NumericGradDifference,x,[],[],fMin,stopREason,mvDouble,false,true,1500);
     end;
     TimeArray[6] := StopTimer*1000;
-    IterArray[6] := Round(IterArray[6]/NumRep);
+    IterArray[6] := RoundToInt(IterArray[6]/NumRep);
     if (stopReason=optResConverged) then
     begin
       Series1.Add(IterArray[6],'Polack'+#13+'converged');
@@ -238,7 +238,7 @@ begin
     IterArray[4] := IterArray[4] + BFGS(BananaScalar,NumericGradDifference,x,[],[],fMin,iHEss,stopREason,mvDouble,true);
   end;
   TimeArray[4] := StopTimer*1000;
-  IterArray[4] := Round(IterArray[4]/NumRep);
+  IterArray[4] := RoundToInt(IterArray[4]/NumRep);
   if (stopReason=optResConverged) then
   begin
     Series1.Add(IterArray[3],'DFP'+#13+'converged');
@@ -269,7 +269,7 @@ begin
       IterArray[2] := IterArray[2] + Marquardt(BananaScalar,NumericGradHess,x,[],[],fMin,iHess,StopReason,mvDouble,1000);
     end;
     TimeArray[2] := StopTimer*1000;
-    IterArray[2] := Round(IterArray[2]/NumRep);
+    IterArray[2] := RoundToInt(IterArray[2]/NumRep);
     if (stopReason=optResConverged) then
     begin
       Series1.Add(IterArray[2],'Marquardt'+#13+'converged');
@@ -315,7 +315,7 @@ begin
     IterArray[1] := IterArray[1] + Simplex(BananaScalar,x,[],[],fMin,StopReason,mvDouble,1000);
   end;
   TimeArray[1] := StopTimer*1000;
-  IterArray[1] := Round(IterArray[1]/NumRep);
+  IterArray[1] := RoundToInt(IterArray[1]/NumRep);
   if (stopReason=optResConverged) then
   begin
     Series1.Add(IterArray[1],'Simplex'+#13+'converged');
@@ -351,7 +351,7 @@ begin
     IterArray[0] := IterArray[0] + TrustRegion(BananaVector,nil,x,y,[],[],1000,100,EPSArray,0.0,stopReason);
   end;
   TimeArray[0] := StopTimer*1000;
-  IterArray[0] := Round(IterArray[0]/NumRep);
+  IterArray[0] := RoundToInt(IterArray[0]/NumRep);
   if (stopReason=optResConverged) then
   begin
     Series1.Add(IterArray[0],'TR'+#13+'converged');

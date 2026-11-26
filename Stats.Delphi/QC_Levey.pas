@@ -105,7 +105,7 @@ end;
 procedure TfrmLevey.Series1GetMarkText(Sender: TChartSeries;
   ValueIndex: Integer; var MarkText: String);
 begin
-  MarkText := EncodeRules(Trunc(outcont.Values[ValueIndex]));
+  MarkText := EncodeRules(TruncToInt(outcont.Values[ValueIndex]));
 end;
 
 procedure TfrmLevey.Chart1AfterDraw(Sender: TObject);

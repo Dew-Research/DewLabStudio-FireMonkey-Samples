@@ -104,16 +104,16 @@ inherited frmTRDemo: TfrmTRDemo
       Size.PlatformDefault = False
       ColorPaletteIndex = 13
       object Series1: TBarSeries
-        HoverElement = []
         Marks.Style = smsValue
+        Marks.OnTop = True
         XValues.Name = 'X'
         XValues.Order = loAscending
         YValues.Name = 'Bar'
         YValues.Order = loNone
       end
       object Series2: TBarSeries
-        HoverElement = []
         Marks.Style = smsValue
+        Marks.OnTop = True
         XValues.Name = 'X'
         XValues.Order = loAscending
         YValues.Name = 'Bar'

@@ -19,7 +19,7 @@ uses
   FMX.Header,
   Basic2,
   MtxVec, Math387, FMX.Controls, FMX.Layouts, PlatformHelpers, FMX.ScrollBox,
-  FMX.Controls.Presentation;
+  FMX.Controls.Presentation, FMX.Memo.Types;
 
 
 
@@ -126,7 +126,7 @@ end;
 
 procedure TCopyComp.TrackBar1Change(Sender: TObject);
 begin
-    Dim := Round(TTrackBar(Sender).Value);
+    Dim := RoundToInt(TTrackBar(Sender).Value);
     Label2.Text := IntToStr(Dim);
 end;
 

@@ -62,7 +62,6 @@ inherited YuleLev: TYuleLev
     Size.Width = 670.000000000000000000
     Size.Height = 342.000000000000000000
     object Series1: TLineSeries
-      HoverElement = [heCurrent]
       SeriesColor = xFFA64B4B
       Title = 'YuleWalker'
       Brush.BackColor = x00FFFFFF
@@ -76,7 +75,6 @@ inherited YuleLev: TYuleLev
       Top = 30
     end
     object Series2: TLineSeries
-      HoverElement = [heCurrent]
       Title = 'FFT'
       Brush.BackColor = x00FFFFFF
       Pointer.InflateMargins = True

@@ -175,7 +175,7 @@ begin
           WaitForPlayback;   //because you can not start right after being stopped
           SignalRead1.FileName := OpenDialog1.FileName;
           SignalRead1.OpenFile; //not needed otherwise, but we need Precision and SamplingFrequency fields
-          Len := Trunc(0.3*SignalRead1.SamplingFrequency*SignalRead1.ChannelCount); //this is important
+          Len := TruncToInt(0.3*SignalRead1.SamplingFrequency*SignalRead1.ChannelCount); //this is important
           if Odd(len) then Inc(Len);
           SignalRead1.Length := Len;
 //        because SignalOut buffer size will use this to set its own BufferSize

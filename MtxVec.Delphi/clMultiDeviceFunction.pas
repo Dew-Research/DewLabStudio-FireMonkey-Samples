@@ -25,7 +25,7 @@ uses
   FMX.Platform,
   Fmx.StdCtrls,
   FMX.Header,  Math387, MtxForLoop,
-  OpenCL_Dynamic, clMtxVec, AbstractMtxVec, PlatformHelpers, FMX.ScrollBox,
+  OpenCL_Dynamic, ClMtxVec, AbstractMtxVec, PlatformHelpers, FMX.ScrollBox,
   FMX.Controls.Presentation, FMX.Memo.Types;
 
 type
@@ -72,7 +72,7 @@ var
 
 implementation
 
-uses FmxMtxVecEdit, MtxVec, StringVar, MtxExpr, clMtxExpr, ZLib, MtxVecInt;
+uses FmxMtxVecEdit, MtxVec, StringVar, MtxExpr, ClMtxExpr, ZLib, MtxVecInt;
 
 {$IFDEF ARITH_USE_LIBM}
 function Sqrt(x: TSample): TSample; cdecl; external libmmodulename name _PU + {$IFDEF TTDOUBLE} 'sqrt' {$ELSE} 'sqrtf' {$ENDIF};
@@ -134,7 +134,7 @@ begin
         ResetCursor;
     end;
     FunctionBox.ItemIndex := 0;
-    VectorLen := Round(Exp2(19));
+    VectorLen := Exp2Int(19);
     VectorLengthBox.ItemIndex := VectorLengthBox.Items.IndexOf(IntToStr(VectorLen));
     Finished := True;
 end;

@@ -21,7 +21,8 @@ uses
   Basic2,
   FMXTee.Engine, FMXTee.Series, FMXTee.Procs, FMXTee.Chart,
   MtxExpr, AbstractMtxVec, Probabilities, Math387, FmxMtxComCtrls, MtxVec, PlatformHelpers,
-  FMX.Layouts, System.Classes, FMX.ScrollBox, FMX.Controls.Presentation;
+  FMX.Layouts, System.Classes, FMX.ScrollBox, FMX.Controls.Presentation,
+  FMX.Memo.Types;
 
 type
   TfrmBlockProc = class(TBasicForm1)
@@ -214,8 +215,8 @@ var a1,a2,a3,a4: array of double;
     Step: double;
 begin
   Step := 2;
-  Points := Round(LogN(Step,100000)) - 1;
-  TotalIters := Round(Power(Step,Points));
+  Points := RoundToInt(LogN(Step,100000)) - 1;
+  TotalIters := RoundToInt(Power(Step,Points));
   Iters := TotalIters;
   SetLength(a1,Points);
   SetLength(a2,Points);
@@ -247,8 +248,8 @@ begin
        MaxwellExpression(Iters,a4[i]);
        Label1.Text := 'Progress: ' + FormatFloat('0',(i+0.99)/Points*100) + '%';
 
-       Iters := Round(TotalIters/Power(Step,i+2));
-       X.Length := Round(2*Power(Step,i+2));
+       Iters := RoundToInt(TotalIters/Power(Step,i+2));
+       X.Length := RoundToInt(2*Power(Step,i+2));
        Res.Size(X);
        X.SetVal(2);
   end;

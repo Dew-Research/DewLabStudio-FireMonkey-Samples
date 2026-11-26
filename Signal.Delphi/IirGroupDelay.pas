@@ -93,7 +93,7 @@ begin
          fimElliptic:    EllipticFilter(Order,0.1,Att,[0.2],ftLowPass,false,num,den);
          end;
          GroupDelay(h,Num,Den,128);
-         h.SetSubRange(0,Trunc(0.95*h.Length)); //problems on the right edge
+         h.SetSubRange(0,TruncToInt(0.95*h.Length)); //problems on the right edge
          DrawValues(h,SpectrumChart.Series[0],0,0.95*0.5/h.Length);
          h.SetFullRange;
      end;

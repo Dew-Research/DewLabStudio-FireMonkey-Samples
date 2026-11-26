@@ -178,7 +178,7 @@ begin
   TreeView1.Visible := True;
   TreeView1.ExpandAll;
 
-  Application.Title := 'Dew Research MtxVec ' + FormatSample('0.00',MtxVecVersion/100) +  ' - FireMonkey demo';
+  Application.Title := 'Dew Research MtxVec ' + IntToStr(MtxVecVersion div 100) + '.' + IntToStr(MtxVecVersion div 10 mod 10) + '.' + IntToStr(MtxVecVersion mod 10) + ' - FireMonkey demo';
   Caption := Application.Title;
 end;
 
@@ -217,7 +217,7 @@ begin
     aRegistry.Free;
 
     if result='' then
-       if FileExists('FmxMtxVecDemoW32_D21.dpr') then
+       if FileExists('FmxMtxVecDemoW32_D37.dproj') then
           result := GetCurrentDir;
 end;
 {$ENDIF}
@@ -308,10 +308,10 @@ begin
   {$IFNDEF POSIX}
   if PageControl1.ActiveTab = TabSource then
   begin
-    if not FileExists(CodePath+'\FmxMtxVecDemoW32_D28.dpr') then
+    if not FileExists(CodePath+'\FmxMtxVecDemoW32_D37.dproj') then
     With TRegistry.Create do
     try
-      DeleteKey(MtxVecRegKey);
+      if OpenKey(MtxVecRegKey, False) then DeleteValue('FmxMtxVecDemo');
     finally
       Free;
     end;

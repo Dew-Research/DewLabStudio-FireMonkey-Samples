@@ -79,7 +79,7 @@ implementation
 
 {$R *.FMX}
 
-uses OptimalFir, SignalUtils, FmxMTxVecTee, SignalProcessing, AbstractMtxVec;
+uses OptimalFIR, SignalUtils, FmxMTxVecTee, SignalProcessing, AbstractMtxVec;
 
 procedure TDifferentiatorForm.SpectrumEditButtonClick(Sender: TObject);
 begin

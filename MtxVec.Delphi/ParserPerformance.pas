@@ -176,7 +176,7 @@ end;
 
 procedure TFrmParserPerformance.UpdateX;
 begin
-    x.Length := Round(abs(StopXEdit.FloatPosition - StartXEdit.FloatPosition)/StepXEdit.FloatPosition);
+    x.Length := RoundToInt(abs(StopXEdit.FloatPosition - StartXEdit.FloatPosition)/StepXEdit.FloatPosition);
     x.Ramp(Math387.Min(StopXEdit.FloatPosition,StartXEdit.FloatPosition),StepXEdit.FloatPosition);
     y.Size(x);
 end;

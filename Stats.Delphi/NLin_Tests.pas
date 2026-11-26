@@ -300,7 +300,7 @@ begin
     StartTimer;
     MtxNonLinReg.Recalc; { main calculation }
     Elapsed := StopTimer;
-    WriteToLog(Round(1000*Elapsed));
+    WriteToLog(RoundToInt(1000*Elapsed));
     DrawValues(MtxNonLinReg.X, MtxNonLinReg.YCalc,Series2,false);
   finally
     SpeedButton1.Enabled := false;

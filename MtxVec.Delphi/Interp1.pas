@@ -102,13 +102,13 @@ end;
 
 procedure TInterpolating1.TrackBar1Change(Sender: TObject);
 begin
-     NumPoints := Round(TTrackBar(Sender).Value);
+     NumPoints := RoundToInt(TTrackBar(Sender).Value);
      StaticText2.Text := IntToStr(NumPoints);
 end;
 
 procedure TInterpolating1.TrackBar2Change(Sender: TObject);
 begin
-     Factor := Round(TTrackBar(Sender).Value);
+     Factor := RoundToInt(TTrackBar(Sender).Value);
      StaticText3.Text := IntToStr(Factor);
 end;
 
@@ -141,7 +141,7 @@ begin
     PX.Ramp(Offset,1.0/Factor);
     Interpolate(Y,PX,PY,intMethod,true); { !! Check what happens if you have only Y }
     TimeElapsed := StopTimer*1000;
-    Label5.Text:='Solved in '+ IntToStr(Round(TimeElapsed))+' ms';
+    Label5.Text:='Solved in '+ IntToStr(RoundToInt(TimeElapsed))+' ms';
     DrawValues(pY,Series2,Offset,1.0/Factor, DownSize);
 end;
 

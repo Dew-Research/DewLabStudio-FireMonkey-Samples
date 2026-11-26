@@ -9,6 +9,7 @@ uses
   System.Classes,
   FMX.Forms,
   FMX.Dialogs,
+  FMX.DialogService,
   FMX.Objects,
   FMXTee.Chart,FMXTee.Procs,FMXTee.Engine,FMXTee.Series,FMXTee.RadioGroup,
   Fmx.StdCtrls,
@@ -91,29 +92,36 @@ begin
 end;
 
 procedure TfrmQQPlot.Button2Click(Sender: TObject);
-var ResStr: String;
-    Mu,Sigma: TSample;
+var Defaults: TArray<string>;
 begin
-  ResStr := InputBox('Data size','Number of points to be generated : ','100');
-  try
-    Data.Size(StrToInt(ResStr));
-  except
-    Data.Size(100);
-  end;
-  ResStr := InputBox('Mu','Mu (average) : ',FormatFloat('0.00',3.5));
-  try
-    Mu := StrToFloat(ResStr);
-  except
-    Mu := 3.5;
-  end;
-  ResStr := InputBox('Sigma','Sigma (Std.dev.) : ',FormatFloat('0.00',0.1));
-  try
-    Sigma := StrToFloat(ResStr);
-  except
-    Sigma := 0.1;
-  end;
-  Data.RandGauss(Mu,Sigma);
-  Recalc;
+  Defaults := ['100', FormatFloat('0.00',3.5), FormatFloat('0.00',0.1)];
+  TDialogService.InputQuery('Normal data', ['Number of points to be generated : ', 'Mu (average) : ', 'Sigma (Std.dev.) : '], Defaults,
+    procedure(const AResult: TModalResult; const AValues: array of string)
+    var ResStr: TArray<string>;
+        Mu,Sigma: TSample;
+        i: Integer;
+    begin
+      ResStr := Copy(Defaults);
+      if AResult = mrOk then
+        for i := 0 to High(ResStr) do ResStr[i] := AValues[i];
+      try
+        Data.Size(StrToInt(ResStr[0]));
+      except
+        Data.Size(100);
+      end;
+      try
+        Mu := StrToFloat(ResStr[1]);
+      except
+        Mu := 3.5;
+      end;
+      try
+        Sigma := StrToFloat(ResStr[2]);
+      except
+        Sigma := 0.1;
+      end;
+      Data.RandGauss(Mu,Sigma);
+      Recalc;
+    end);
 end;
 
 procedure TfrmQQPlot.Button3Click(Sender: TObject);

@@ -161,7 +161,7 @@ end;
 
 procedure TYuleLev.TrackBar1Change(Sender: TObject);
 begin
-  CorrLen := Round(TTrackBar(Sender).Value);
+  CorrLen := RoundToInt(TTrackBar(Sender).Value);
   Label2.Text := IntToStr(CorrLen);
   TrackBar2.Max := CorrLen;
   TrackBar2.Frequency := CorrLen div 20;
@@ -171,7 +171,7 @@ end;
 
 procedure TYuleLev.TrackBar2Change(Sender: TObject);
 begin
-  LPCCoef := Round(TTrackBar(Sender).Value);
+  LPCCoef := RoundToInt(TTrackBar(Sender).Value);
   Label4.Text := IntToStr(LPCCoef);
 end;
 

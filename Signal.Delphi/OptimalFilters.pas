@@ -86,7 +86,7 @@ implementation
 {$R *.FMX}
 {$ENDIF}
 
-uses OptimalFir, SignalUtils, FmxMTxVecTee;
+uses OptimalFIR, SignalUtils, FmxMTxVecTee;
 
 procedure TOptimalFiltersForm.SpectrumEditButtonClick(Sender: TObject);
 begin

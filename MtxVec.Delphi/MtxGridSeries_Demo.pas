@@ -26,7 +26,12 @@ uses
   Fmx.StdCtrls,
   FMX.Header,
   Basic2,
-  FmxMtxVecTee, MtxVec, FmxMtxComctrls, MtxExpr, Sparse, System.Classes,FMX.Controls.Presentation,
+  FmxMtxVecTee,
+  MtxVec,
+  FmxMtxComctrls,
+  MtxExpr,
+  Sparse,
+  System.Classes,FMX.Controls.Presentation,
   FMX.ScrollBox, FMX.Memo.Types;
 
 
@@ -85,7 +90,7 @@ var
 implementation
 
 Uses FmxMtxGridSerEdit, { <--- add grid series editor to uses clause }
-     AbstractMtxVec;
+     AbstractMtxVec, Math387;
 
 {$R *.FMX}
 
@@ -258,7 +263,7 @@ begin
         {$IFNDEF D15}
         tmp := Round(StrToFloat(StringReplace(LabelText,ThousandSeparator,'',[rfReplaceAll])));
         {$ELSE}
-        tmp := Round(StrToFloat(StringReplace(LabelText,FormatSettings.ThousandSeparator,'',[rfReplaceAll])));
+        tmp := RoundToInt(StrToFloat(StringReplace(LabelText,FormatSettings.ThousandSeparator,'',[rfReplaceAll])));
         {$ENDIF}
         tmp := GridSeries.Matrix.Rows - 1 - tmp;
         LabelText := IntToStr(tmp);

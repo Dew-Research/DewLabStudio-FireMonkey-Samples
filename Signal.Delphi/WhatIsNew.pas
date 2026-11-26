@@ -42,6 +42,14 @@ begin
   begin
     Clear;
 
+    Add('   New features in version 6.4.1:');
+    Add('');
+    Add('');
+    Add('   *   Median filters up to 15x faster on MtxVec Core, with the same results in every edition.');
+    Add('   *   17 defects fixed across filter design, spectral analysis, Goertzel, envelope detection and file import.');
+    Add('   *   Support for RAD Studio 13.2.');
+    Add('');
+
     Add('   New features in version 6.2.0:');
     Add('');
     Add('');

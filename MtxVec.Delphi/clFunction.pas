@@ -13,7 +13,7 @@ uses
   FMX.Types,
   FMX.Controls,
   FMX.Forms,
-  FMX.Header, Math387, MtxForLoop,  OpenCL_Dynamic, clMtxVec, AbstractMtxVec, PlatformHelpers,
+  FMX.Header, Math387, MtxForLoop,  OpenCL_Dynamic, ClMtxVec, AbstractMtxVec, PlatformHelpers,
   FMX.StdCtrls, FMX.ListBox, FMX.Layouts, FMX.Memo, FMX.Dialogs, FMX.ScrollBox,
   FMX.Controls.Presentation, FMX.Memo.Types;
 
@@ -53,7 +53,7 @@ var
 
 implementation
 
-uses FmxMtxVecEdit, MtxVec, StringVar, MtxExpr, clMtxExpr, ZLib, MtxVecInt;
+uses FmxMtxVecEdit, MtxVec, StringVar, MtxExpr, ClMtxExpr, ZLib, MtxVecInt;
 
 {$R *.FMX}
 
@@ -316,7 +316,7 @@ begin
     ResetCursor;
     FunctionBox.ItemIndex := 0;
 
-    VectorLen := Round(Exp2(19));
+    VectorLen := Exp2Int(19);
     VectorLengthBox.ItemIndex := VectorLengthBox.Items.IndexOf(IntToStr(VectorLen));
 end;
 

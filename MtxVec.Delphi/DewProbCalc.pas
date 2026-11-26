@@ -105,7 +105,7 @@ begin
   with Chart1, Chart1.Canvas do
   begin
     Font.Size := Title.Font.Size;
-    linc := Round(Font.Size*1.3);
+    linc := RoundToInt(Font.Size*1.3);
     xstart := ChartRect.Left + 30;
     ystart := ChartRect.Top + 30;
     tstr :=Dist.Text+' distribution';

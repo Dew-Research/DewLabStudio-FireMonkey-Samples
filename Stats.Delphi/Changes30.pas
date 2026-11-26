@@ -37,6 +37,12 @@ begin
   With RichEdit1, RichEdit1.Lines do
   begin
     Clear;
+    Add('   New features and changes for v6.4.1 (November 2026)');
+    Add('');
+    Add('   *   Every random generator draws from the MRG32k3a streams with an explicit seed, in MtxVec Core and in the High Performance editions alike.');
+    Add('   *   More than 25 defects fixed across descriptive statistics, hypothesis tests, distribution fitting, regression, control charts and time series.');
+    Add('   *   Support for RAD Studio 13.2.');
+    Add('');
     Add('   New features and changes for v6.0 (February 2020)');
     Add('');
     Add('   *   Support for Rad Studio XE10.3 Rio Update 3 and Android64 compiler.');

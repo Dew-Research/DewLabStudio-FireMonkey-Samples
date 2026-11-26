@@ -222,26 +222,26 @@ end;
 
 procedure TfrmMtxOptim.TrackBar1Change(Sender: TObject);
 begin
-  MtxOptimization1.MaxIterations := Round(TrackBar1.Value);
+  MtxOptimization1.MaxIterations := RoundToInt(TrackBar1.Value);
   Label2.Text :=IntToStr(MtxOptimization1.MaxIterations);
 end;
 
 procedure TfrmMtxOptim.TrackBar2Change(Sender: TObject);
 begin
-  MtxOptimization1.Tolerance := IntPower(10, Round(-TrackBar2.Value));
+  MtxOptimization1.Tolerance := IntPower(10, RoundToInt(-TrackBar2.Value));
   Label4.Text := FloatToStrF(MtxOptimization1.Tolerance, ffExponent, 2, 2);
 end;
 
 procedure TfrmMtxOptim.TrackBar6Change(Sender: TObject);
 begin
-  MtxOptimization1.GradTolerance := IntPower(10, Round(-TrackBar6.Value));
+  MtxOptimization1.GradTolerance := IntPower(10, RoundToInt(-TrackBar6.Value));
   Label13.Text := FloatToStrF(MtxOptimization1.GradTolerance, ffExponent, 2, 2);
 end;
 
 procedure TfrmMtxOptim.TrackBar5Change(Sender: TObject);
 begin
   { define initial Lambda for Marquardt method}
-  MtxOptimization1.Lambda0 := IntPower(10, Round(-TrackBar5.Value));
+  MtxOptimization1.Lambda0 := IntPower(10, RoundToInt(-TrackBar5.Value));
   Label11.Text := FloatToStrF(MtxOptimization1.Lambda0,ffExponent,2,2);
 end;
 
@@ -273,9 +273,9 @@ begin
   Memo2.Lines.Clear;
   MtxOptimization1.Recalculate;
   Memo2.Lines.Add('----------------------------');
-  Memo2.Lines.Add('a = '+FloatToStrF(MtxOptimization1.VariableParameters[0],ffFixed,1,Round(TrackBar2.Value)));
-  Memo2.Lines.Add('b = '+FloatToStrF(MtxOptimization1.VariableParameters[1],ffFixed,1,Round(TrackBar2.Value)));
-  Memo2.Lines.Add('F(min) = '+FloatToStrF(MtxOptimization1.MinValue,ffFixed,1,Round(TrackBar2.Value)));
+  Memo2.Lines.Add('a = '+FloatToStrF(MtxOptimization1.VariableParameters[0],ffFixed,1,RoundToInt(TrackBar2.Value)));
+  Memo2.Lines.Add('b = '+FloatToStrF(MtxOptimization1.VariableParameters[1],ffFixed,1,RoundToInt(TrackBar2.Value)));
+  Memo2.Lines.Add('F(min) = '+FloatToStrF(MtxOptimization1.MinValue,ffFixed,1,RoundToInt(TrackBar2.Value)));
   tmpStr := 'Stop Reason = ';
   case MtxOptimization1.StopReason of
     OptResConverged : tmpStr := tmpStr + 'Converged';
@@ -291,7 +291,7 @@ end;
 
 procedure TfrmMtxOptim.TrackBar7Change(Sender: TObject);
 begin
-  Math387.GradStepSize := IntPower(10, Round(-TrackBar7.Value));
+  Math387.GradStepSize := IntPower(10, RoundToInt(-TrackBar7.Value));
   Label15.Text := FloatToStrF(Math387.GradStepSize,ffExponent,2,2);
 end;
 

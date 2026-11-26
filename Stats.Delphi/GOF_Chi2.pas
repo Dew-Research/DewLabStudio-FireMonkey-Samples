@@ -107,11 +107,11 @@ begin
                   dF := -3;
                 end;
     distChiSquare:   begin
-                ChiSquareCDF(Bins,Round(Pars[0]),Freq);
+                ChiSquareCDF(Bins,RoundToInt(Pars[0]),Freq);
                     dF := -2
                 end;
     distErlang: begin
-                  ErlangCDF(Bins,Round(Pars[0]),Pars[1],Freq);
+                  ErlangCDF(Bins,RoundToInt(Pars[0]),Pars[1],Freq);
                   dF := -3;
                 end;
     distExp :begin
@@ -257,14 +257,14 @@ begin
             par1 := 3;
             EditPar1.Text := FormatFloat('0.00',par1);
           end;
-          RandomChiSquare(Round(par1),DataVec);
+          RandomChiSquare(RoundToInt(par1),DataVec);
         end;
     2 : begin
           try
             par1 := StrToFloat(EditPar1.Text);
           except
             par1 := 2;
-            EditPar1.Text := IntToStr(Round(par1));
+            EditPar1.Text := IntToStr(RoundToInt(par1));
           end;
           try
             par2 := StrToFloat(EditPar2.Text);
@@ -272,7 +272,7 @@ begin
             par2 := 0.7;
             EditPar2.Text := FormatFloat('0.00',par2);
           end;
-          RandomErlang(Round(par1),par2,DataVec);
+          RandomErlang(RoundToInt(par1),par2,DataVec);
         end;
     3 : begin
           try

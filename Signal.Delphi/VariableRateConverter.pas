@@ -180,7 +180,7 @@ end;
 
 procedure TVariableRateConverterForm.Panel2Resize(Sender: TObject);
 begin
-     SpectrumChart.Height := Trunc(Panel2.Height/1.8);
+     SpectrumChart.Height := Truncf(Panel2.Height/1.8);
 end;
 
 procedure TVariableRateConverterForm.ToolButton1Click(Sender: TObject);

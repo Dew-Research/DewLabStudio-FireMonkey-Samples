@@ -121,7 +121,7 @@ begin
     SignalModulator.CarrierFrequency := MtxFloatEdit1.FloatPosition;
     SignalModulator.Ripple := Exp10(StrToInt(AttBox.Selected.Text)/-20);
     SignalRead1.RecordPosition := 0;
-    SignalBuffer.Length := LargestExp2(Round(1024*SignalModulator.Factor));
+    SignalBuffer.Length := LargestExp2(RoundToInt(1024*SignalModulator.Factor));
     SignalBuffer.Reset();
     SpectrumAnalyzer3.Update;
     while (SignalBuffer.Pull <> pipeOK) do

@@ -21,7 +21,8 @@ uses
   Fmx.StdCtrls,
   FMX.Header,
 
-  Basic2, MtxVec, Math387, FmxMtxVecEdit,MtxExpr;
+  Basic2, MtxVec, Math387, FmxMtxVecEdit,MtxExpr, FMX.Memo.Types,
+  FMX.ScrollBox, FMX.Controls.Presentation;
 
 
 
@@ -117,7 +118,7 @@ end;
 
 procedure TDownS.TrackBar1Change(Sender: TObject);
 begin
-  NumPoints := Round(TTrackBar(Sender).Value);
+  NumPoints := RoundToInt(TTrackBar(Sender).Value);
   Label6.Text := IntToStr(NumPoints);
 end;
 

@@ -29,7 +29,6 @@ type
     procedure btnBackClick(Sender: TObject);
   private
     { Private declarations }
-    DefTabWidth : Integer;
     FFormatString: string;
     procedure SetFormatString(const Value: string);
   protected

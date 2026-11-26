@@ -60,7 +60,7 @@ var
 
 implementation
 
-uses Math387, MtxVec, OptimalFir, FmxMtxVecTee, AbstractMtxVec;
+uses Math387, MtxVec, OptimalFIR, FmxMtxVecTee, AbstractMtxVec;
 
 {$R *.FMX}
 

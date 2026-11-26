@@ -50,20 +50,16 @@ inherited frmBlockProc: TfrmBlockProc
     Title.Text.Strings = (
       'Block vectorization')
     BottomAxis.Axis.SmallSpace = 1
-    BottomAxis.Maximum = 24.000000000000000000
     BottomAxis.MaximumOffset = 4
     BottomAxis.MinimumOffset = 4
     BottomAxis.Title.Caption = 'Vector length'
     LeftAxis.AxisValuesFormat = '#,##0.0##'
-    LeftAxis.Maximum = 576.274374999999900000
     LeftAxis.MaximumOffset = 4
-    LeftAxis.Minimum = 48.774999999999990000
     LeftAxis.MinimumOffset = 4
     LeftAxis.Title.Caption = 'Time [ms]'
     Size.Width = 596.000000000000000000
     Size.Height = 249.000000000000000000
     object Series1: TLineSeries
-      HoverElement = [heCurrent]
       Title = 'Plain function'
       Brush.BackColor = x00FFFFFF
       LinePen.Color = claRed
@@ -81,7 +77,6 @@ inherited frmBlockProc: TfrmBlockProc
       YValues.Order = loNone
     end
     object Series2: TLineSeries
-      HoverElement = [heCurrent]
       Title = 'Vectorized'
       Brush.BackColor = x00FFFFFF
       LinePen.Color = claGreen
@@ -99,7 +94,6 @@ inherited frmBlockProc: TfrmBlockProc
       YValues.Order = loNone
     end
     object Series3: TLineSeries
-      HoverElement = [heCurrent]
       Title = 'Block vectorized'
       Brush.BackColor = x00FFFFFF
       LinePen.Color = claYellow
@@ -115,7 +109,6 @@ inherited frmBlockProc: TfrmBlockProc
       YValues.Order = loNone
     end
     object Series4: TLineSeries
-      HoverElement = [heCurrent]
       Title = 'Vectorized expression'
       Brush.BackColor = x00FFFFFF
       LinePen.Color = claBlue

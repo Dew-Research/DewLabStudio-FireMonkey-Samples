@@ -452,8 +452,8 @@ object ScriptingGridForm: TScriptingGridForm
             TabOrder = 0
             OnSelChanged = Grid2SelChanged
             OnDrawColumnCell = Grid2DrawColumnCell
-            Viewport.Width = 428.000000000000000000
-            Viewport.Height = 615.000000000000000000
+            Viewport.Width = 432.000000000000000000
+            Viewport.Height = 640.000000000000000000
           end
         end
         object ChartTab: TTabItem
@@ -503,8 +503,6 @@ object ScriptingGridForm: TScriptingGridForm
             BottomAxis.Axis.Fill.Color = x00404040
             BottomAxis.Grid.Color = x00A9A9A9
             BottomAxis.Grid.Fill.Color = x00A9A9A9
-            BottomAxis.LogarithmicBase = 10.000000000000000000
-            BottomAxis.EndPosition = 100.000000000000000000
             BottomAxis.TicksInner.Color = x00A9A9A9
             BottomAxis.TicksInner.Fill.Color = x00A9A9A9
             BottomAxis.Title.Font.Family = 'Verdana'
@@ -512,8 +510,6 @@ object ScriptingGridForm: TScriptingGridForm
             DepthAxis.Axis.Fill.Color = x00404040
             DepthAxis.Grid.Color = x00A9A9A9
             DepthAxis.Grid.Fill.Color = x00A9A9A9
-            DepthAxis.LogarithmicBase = 10.000000000000000000
-            DepthAxis.EndPosition = 100.000000000000000000
             DepthAxis.TicksInner.Color = x00A9A9A9
             DepthAxis.TicksInner.Fill.Color = x00A9A9A9
             DepthAxis.Title.Font.Family = 'Verdana'
@@ -521,8 +517,6 @@ object ScriptingGridForm: TScriptingGridForm
             DepthTopAxis.Axis.Fill.Color = x00404040
             DepthTopAxis.Grid.Color = x00A9A9A9
             DepthTopAxis.Grid.Fill.Color = x00A9A9A9
-            DepthTopAxis.LogarithmicBase = 10.000000000000000000
-            DepthTopAxis.EndPosition = 100.000000000000000000
             DepthTopAxis.TicksInner.Color = x00A9A9A9
             DepthTopAxis.TicksInner.Fill.Color = x00A9A9A9
             DepthTopAxis.Title.Font.Family = 'Verdana'
@@ -530,8 +524,6 @@ object ScriptingGridForm: TScriptingGridForm
             LeftAxis.Axis.Fill.Color = x00404040
             LeftAxis.Grid.Color = x00A9A9A9
             LeftAxis.Grid.Fill.Color = x00A9A9A9
-            LeftAxis.LogarithmicBase = 10.000000000000000000
-            LeftAxis.EndPosition = 100.000000000000000000
             LeftAxis.TicksInner.Color = x00A9A9A9
             LeftAxis.TicksInner.Fill.Color = x00A9A9A9
             LeftAxis.Title.Font.Family = 'Verdana'
@@ -539,22 +531,16 @@ object ScriptingGridForm: TScriptingGridForm
             RightAxis.Axis.Fill.Color = x00404040
             RightAxis.Grid.Color = x00A9A9A9
             RightAxis.Grid.Fill.Color = x00A9A9A9
-            RightAxis.LogarithmicBase = 10.000000000000000000
-            RightAxis.EndPosition = 100.000000000000000000
             RightAxis.TicksInner.Color = x00A9A9A9
             RightAxis.TicksInner.Fill.Color = x00A9A9A9
             RightAxis.Title.Font.Family = 'Verdana'
-            RightAxis.ZPosition = 100.000000000000000000
             TopAxis.Axis.Color = x00404040
             TopAxis.Axis.Fill.Color = x00404040
             TopAxis.Grid.Color = x00A9A9A9
             TopAxis.Grid.Fill.Color = x00A9A9A9
-            TopAxis.LogarithmicBase = 10.000000000000000000
-            TopAxis.EndPosition = 100.000000000000000000
             TopAxis.TicksInner.Color = x00A9A9A9
             TopAxis.TicksInner.Fill.Color = x00A9A9A9
             TopAxis.Title.Font.Family = 'Verdana'
-            TopAxis.ZPosition = 100.000000000000000000
             View3D = False
             Zoom.Brush.Kind = None
             Zoom.Pen.Fill.Color = claSilver
@@ -597,8 +583,6 @@ object ScriptingGridForm: TScriptingGridForm
             BottomAxis.Axis.Fill.Color = x00404040
             BottomAxis.Grid.Color = x00A9A9A9
             BottomAxis.Grid.Fill.Color = x00A9A9A9
-            BottomAxis.LogarithmicBase = 10.000000000000000000
-            BottomAxis.EndPosition = 100.000000000000000000
             BottomAxis.TicksInner.Color = x00A9A9A9
             BottomAxis.TicksInner.Fill.Color = x00A9A9A9
             BottomAxis.Title.Font.Family = 'Verdana'
@@ -606,8 +590,6 @@ object ScriptingGridForm: TScriptingGridForm
             DepthAxis.Axis.Fill.Color = x00404040
             DepthAxis.Grid.Color = x00A9A9A9
             DepthAxis.Grid.Fill.Color = x00A9A9A9
-            DepthAxis.LogarithmicBase = 10.000000000000000000
-            DepthAxis.EndPosition = 100.000000000000000000
             DepthAxis.TicksInner.Color = x00A9A9A9
             DepthAxis.TicksInner.Fill.Color = x00A9A9A9
             DepthAxis.Title.Font.Family = 'Verdana'
@@ -615,8 +597,6 @@ object ScriptingGridForm: TScriptingGridForm
             DepthTopAxis.Axis.Fill.Color = x00404040
             DepthTopAxis.Grid.Color = x00A9A9A9
             DepthTopAxis.Grid.Fill.Color = x00A9A9A9
-            DepthTopAxis.LogarithmicBase = 10.000000000000000000
-            DepthTopAxis.EndPosition = 100.000000000000000000
             DepthTopAxis.TicksInner.Color = x00A9A9A9
             DepthTopAxis.TicksInner.Fill.Color = x00A9A9A9
             DepthTopAxis.Title.Font.Family = 'Verdana'
@@ -624,8 +604,6 @@ object ScriptingGridForm: TScriptingGridForm
             LeftAxis.Axis.Fill.Color = x00404040
             LeftAxis.Grid.Color = x00A9A9A9
             LeftAxis.Grid.Fill.Color = x00A9A9A9
-            LeftAxis.LogarithmicBase = 10.000000000000000000
-            LeftAxis.EndPosition = 100.000000000000000000
             LeftAxis.TicksInner.Color = x00A9A9A9
             LeftAxis.TicksInner.Fill.Color = x00A9A9A9
             LeftAxis.Title.Font.Family = 'Verdana'
@@ -633,22 +611,16 @@ object ScriptingGridForm: TScriptingGridForm
             RightAxis.Axis.Fill.Color = x00404040
             RightAxis.Grid.Color = x00A9A9A9
             RightAxis.Grid.Fill.Color = x00A9A9A9
-            RightAxis.LogarithmicBase = 10.000000000000000000
-            RightAxis.EndPosition = 100.000000000000000000
             RightAxis.TicksInner.Color = x00A9A9A9
             RightAxis.TicksInner.Fill.Color = x00A9A9A9
             RightAxis.Title.Font.Family = 'Verdana'
-            RightAxis.ZPosition = 100.000000000000000000
             TopAxis.Axis.Color = x00404040
             TopAxis.Axis.Fill.Color = x00404040
             TopAxis.Grid.Color = x00A9A9A9
             TopAxis.Grid.Fill.Color = x00A9A9A9
-            TopAxis.LogarithmicBase = 10.000000000000000000
-            TopAxis.EndPosition = 100.000000000000000000
             TopAxis.TicksInner.Color = x00A9A9A9
             TopAxis.TicksInner.Fill.Color = x00A9A9A9
             TopAxis.Title.Font.Family = 'Verdana'
-            TopAxis.ZPosition = 100.000000000000000000
             View3D = False
             Zoom.Brush.Kind = None
             Zoom.Pen.Fill.Color = claSilver
@@ -693,8 +665,8 @@ object ScriptingGridForm: TScriptingGridForm
             Size.Height = 640.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 3
-            Viewport.Width = 428.000000000000000000
-            Viewport.Height = 636.000000000000000000
+            Viewport.Width = 432.000000000000000000
+            Viewport.Height = 640.000000000000000000
           end
         end
       end

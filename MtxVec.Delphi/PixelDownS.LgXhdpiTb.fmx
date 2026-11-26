@@ -6,6 +6,8 @@ inherited DownS_LgXhdpiTb: TDownS_LgXhdpiTb
     Size.Width = 480.000000000000000000
     inherited RichEdit1: TMemo
       Size.Width = 480.000000000000000000
+      Viewport.Width = 480.000000000000000000
+      Viewport.Height = 100.000000000000000000
     end
   end
   inherited Panel2: TPanel
@@ -50,14 +52,16 @@ inherited DownS_LgXhdpiTb: TDownS_LgXhdpiTb
     Size.Width = 480.000000000000000000
     Size.Height = 616.000000000000000000
     inherited Chart1: TChart
-      LeftAxis.Maximum = 885.000000000000000000
-      LeftAxis.Minimum = 482.500000000000000000
+      Foot.Font.StyleExt = {00040000000200000004000000}
+      Legend.Title.Font.StyleExt = {00070000000000000004000000}
+      SubFoot.Font.StyleExt = {00040000000200000004000000}
       Size.Width = 480.000000000000000000
     end
     inherited Chart2: TChart
       Position.Y = 443.000000000000000000
-      LeftAxis.Maximum = 437.500000000000000000
-      LeftAxis.Minimum = 10.000000000000000000
+      Foot.Font.StyleExt = {00040000000200000004000000}
+      Legend.Title.Font.StyleExt = {00070000000000000004000000}
+      SubFoot.Font.StyleExt = {00040000000200000004000000}
       Size.Width = 480.000000000000000000
     end
   end

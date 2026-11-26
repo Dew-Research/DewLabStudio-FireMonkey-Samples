@@ -1294,8 +1294,8 @@ begin
                                      if not Assigned(mtxToolTip) then mtxToolTip := TExprToolTipForm.Create(Self);
                                      if not mtxToolTip.Visible then
                                      begin
-                                         mtxToolTip.Left := Round(af.X - 4);
-                                         mtxToolTip.Top := Round(af.Y + 2);
+                                         mtxToolTip.Left := RoundToInt(af.X - 4);
+                                         mtxToolTip.Top := RoundToInt(af.Y + 2);
                                      end;
                                  end;
                 end;
@@ -1308,8 +1308,8 @@ begin
                   vtComplexValue,
                   vtIntegerValue,
                   vtBoolValue:       begin
-                                        HintForm.Left := Round(af.X + 4);
-                                        HintForm.Top := Round(af.Y - 2);
+                                        HintForm.Left := RoundToInt(af.X + 4);
+                                        HintForm.Top := RoundToInt(af.Y - 2);
                                         HintForm.HintText := expr.VarToolTip(aName, aVar);
                                         HintForm.DoShowHint;
                                      end;

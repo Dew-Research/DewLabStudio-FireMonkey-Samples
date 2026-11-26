@@ -92,7 +92,7 @@ begin
     Amplt.Size(0);
     H.Length := StepEdit.IntPosition;
     FirImpulse(H,[0.25,0.28],ftLowpass);
-    ActualZeroPadding := FrequencyResponse(H,nil,Resp,Trunc(Exp2(ZeroPaddEdit.IntPosition)));
+    ActualZeroPadding := FrequencyResponse(H,nil,Resp,TruncToInt(Exp2(ZeroPaddEdit.IntPosition)));
     Phase.PhaseSpectrum(Resp);
     Phase := Phase*(180/Pi);
     PhaseUnwrap(Phase,Amplt,rpConstPhase,ActualZeroPadding*H.Length/(h.Length-1),false,180);

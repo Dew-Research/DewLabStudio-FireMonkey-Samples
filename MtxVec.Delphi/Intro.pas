@@ -54,11 +54,8 @@ uses Math387, MtxVec, ippSplTypes
 {$R *.FMX}
 
 procedure TIntroduction.FormCreate(Sender: TObject);
-{$IFDEF IPPDLL_ANY}
-var aMask, bMask: UInt64;
-{$ENDIF}
 begin
-  Label1.Text := 'Welcome to MtxVec v' + FormatSample('0.00',MtxVecVersion/100);
+  Label1.Text := 'Welcome to MtxVec v' + IntToStr(MtxVecVersion div 100) + '.' + IntToStr(MtxVecVersion div 10 mod 10) + '.' + IntToStr(MtxVecVersion mod 10);
   With RichEdit1.Lines, RichEdit1 do
   begin
     Clear;
@@ -116,30 +113,21 @@ begin
     Add('   *    Random Gen acceleration (single and double) = ' +  {$IFDEF RNDDLL} 'ON' {$ELSE} 'OFF' {$ENDIF});
     Add('   *    MtxVec Block Size (double) = ' + IntToStr(Math387.MtxVecBlockSize));    
 
-    {$IFDEF IPPDLL_ANY}
     Add('');
     Add('Enabled CPU support');
     Add('');
 
-    aMask := ippGetEnabledCpuFeatures;
-    if (aMask and ippsplTypes.ippCPUID_MMX) <> 0 then Add('   *    MMX');
-    if (aMask and ippsplTypes.ippCPUID_SSE) <> 0 then Add('   *    SSE');
-    if (aMask and ippsplTypes.ippCPUID_SSE2) <> 0 then Add('   *    SSE2');
-    if (aMask and ippsplTypes.ippCPUID_SSSE3) <> 0 then Add('   *    SSSE3');
-    if (aMask and ippsplTypes.ippCPUID_SSE42) <> 0 then Add('   *    SSE42');
-    if (aMask and ippsplTypes.ippCPUID_AVX) <> 0 then Add('   *    AVX');
-    if (aMask and ippsplTypes.ippCPUID_AVX2) <> 0 then Add('   *    AVX2');
-    if (aMask and ippsplTypes.ippCPUID_AVX512F) <> 0 then Add('   *    AVX512F');
-    if (aMask and ippsplTypes.ippCPUID_AVX512CD) <> 0 then Add('   *    AVX512CD');
-    if (aMask and ippsplTypes.ippCPUID_AVX512BW) <> 0 then Add('   *    AVX512BW');
-    if (aMask and ippsplTypes.ippCPUID_AVX512DQ) <> 0 then Add('   *    AVX512DQ');
-    if (aMask and ippsplTypes.ippCPUID_AVX512ER) <> 0 then Add('   *    AVX512ER');
+    if Controller.CpuSSSE3 then Add('   *    SSSE3');
+    if Controller.CpuSSE42 then Add('   *    SSE42');
+    if Controller.CpuAVX then Add('   *    AVX');
+    if Controller.CpuAVX2 then Add('   *    AVX2');
+    if Controller.CpuAVX512F then Add('   *    AVX512F');
+    if Controller.CpuAVX512CD then Add('   *    AVX512CD');
+    if Controller.CpuAVX512BW then Add('   *    AVX512BW');
+    if Controller.CpuAVX512DQ then Add('   *    AVX512DQ');
 
-    ippGetCpuFeatures(bMask, nil);
+    if not Controller.CpuFeaturesEnabledMatchAvailable then ShowMessage('Warning: The CPU features enabled do not match the CPU features available!');
 
-    if bMask <> aMask then ShowMessage('Warning: The CPU features enabled do not match the CPU features available!');
-
-    {$ENDIF}
     Add('');		
   end;
 end;
